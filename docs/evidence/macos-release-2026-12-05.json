@@ -869,7 +869,7 @@
   ],
   "ci": {
     "run_id": 47506646602,
-    "url": "https://github.com/vp-k/heredoc-replace/actions/runs/47506646602",
+    "run_id": 47506646602,
     "source_commit": "51f0c1cb59672a98ce2f74a0740c4915aecf2392",
     "status": "failed_before_test_steps",
     "check_annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the Billing & plans section in your settings",

@@ -38,7 +38,7 @@ bash tools/ci/volumes-macos.sh
 go build -p 1 -trimpath -ldflags '-s -w' -o build/heredoc-replace ./cmd/myedit
 ```
 
-**전체 플랫폼 정식 출시는 아직 보류한다.** [07 출시 조건](07_implementation_plan_v1.md#출시-조건)은 세 OS의 필수 시험을 실행하지 못하면 통과로 치지 않도록 정한다. 같은 소스의 [GitHub CI 실행](https://github.com/vp-k/heredoc-replace/actions/runs/47506646602)은 결제 실패 또는 지출 한도 문제라는 GitHub annotation을 남기고 테스트 단계 시작 전에 실패했다. macOS ARM64 러너 용량 관련 안내도 함께 있었지만, 시험 실패나 제품 결함으로 판정할 실행 로그는 없었다.
+**전체 플랫폼 정식 출시는 아직 보류한다.** [07 출시 조건](07_implementation_plan_v1.md#출시-조건)은 세 OS의 필수 시험을 실행하지 못하면 통과로 치지 않도록 정한다. 같은 소스의 GitHub CI 실행(47506646602)은 결제 실패 또는 지출 한도 문제라는 GitHub annotation을 남기고 테스트 단계 시작 전에 실패했다. macOS ARM64 러너 용량 관련 안내도 함께 있었지만, 시험 실패나 제품 결함으로 판정할 실행 로그는 없었다.
 
 macOS 실행 시점에 다른 환경과 함께 확인할 항목을 아래에 기록했습니다. 이후 실행 결과와 현재 출시 판단은 종합 기록에서 확인할 수 있습니다. [출시 전 검증](10_release_verification_2026-12-05.md)
 

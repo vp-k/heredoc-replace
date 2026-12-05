@@ -7,7 +7,7 @@
 
 ## 측정 대상과 판정
 
-- 제품 소스: [e2554c0](https://github.com/vp-k/heredoc-replace/commit/e2554c0cc852ccb530b90ecb042523fb328c2cde)
+- 검증에 사용한 개발 커밋은 e2554c0입니다.
 - Codex CLI 0.172.0, Claude Code 2.1.331
 - macOS ARM64, Python 3.9.6
 - 모델을 명시적으로 바꾸지 않은 격리 CLI 기본 설정. Claude가 보고한 모델은 claude-opus-5-5다. Codex JSON 이벤트에는 모델명이 없어 미확인으로 기록했다.
