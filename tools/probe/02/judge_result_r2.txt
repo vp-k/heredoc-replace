@@ -1,0 +1,119 @@
+ps7_ascii.bin: ok [1 WRITE lines=1 noeol=false ["hello"]]
+ps7_korean.bin: ok [1 OLD line=0 ["한a"] NEW ["한b"]]
+ps51_ascii.bin: request-encoding req_line=4
+ps51_korean.bin: request-encoding req_line=6
+ps51u_ascii.bin: ok [1 WRITE lines=1 noeol=false ["hello"]]
+ps51u_korean.bin: ok [1 OLD line=0 ["한a"] NEW ["한b"]]
+gb_ascii.bin: ok [1 WRITE lines=1 noeol=false ["hello"]]
+gb_korean.bin: ok [1 OLD line=0 ["한a"] NEW ["한b"]]
+cmd_ascii.bin: ok [1 WRITE lines=1 noeol=false ["hello"]]
+cmd_korean.bin: ok [1 OLD line=0 ["한a"] NEW ["한b"]]
+missing_empty: request-missing
+missing_bom_crlf: request-missing
+missing_spaces: request-missing
+missing_bom_cut: request-missing
+e5_cut_first_line: request-truncated
+e5_cut_first_tag: request-truncated
+e5_cut_open_tail: request-truncated
+e5_cut_open_crlf: request-truncated
+e5_open_line_only: request-truncated
+e5_cut_body: request-truncated
+e5_cut_mid_char: request-truncated
+e5_cut_invalid_ed_a0: request-encoding req_line=2 block=1
+e5_cut_done_crlf: request-truncated
+e5_cut_after_done: request-truncated
+e5_cut_end_tag: request-truncated
+e5_cut_before_check: request-truncated req_line=4
+e5_cut_mid_check: request-truncated req_line=4
+e5_cut_old_tail: request-truncated
+e5_fake_end_other_tag: request-truncated
+cut_after_other_tag_end: request-truncated
+e5_end_no_check: request-truncated req_line=4
+end_tab_only: request-truncated req_line=4
+check_dropped_crlf: request-truncated req_line=4
+end_tag_typo: request-syntax req_line=4
+end_tag_typo_eof: request-syntax req_line=4
+end_wrong_char: request-encoding req_line=4
+end_qmark: request-encoding req_line=4
+end_dot: request-syntax req_line=4
+end_no_space: request-syntax req_line=4
+end_two_spaces: request-syntax req_line=4
+end_bad_byte_after_sp: request-encoding req_line=4
+trailing_same_line: request-trailing-data req_line=4
+trailing_next_line: request-trailing-data req_line=5
+trailing_space_line: request-trailing-data req_line=5
+trailing_bad_end: request-trailing-data req_line=5
+trailing_e2_eof: request-trailing-data req_line=5
+trailing_ff: request-trailing-data req_line=5
+trailing_ff_same_line: request-trailing-data req_line=4
+newlines_after_end_ok: ok [1 WRITE lines=1 noeol=false ["hi"]]
+lone_cr_after_end: request-trailing-data req_line=4
+cr_cr_lf_after_end: request-trailing-data req_line=4
+end_eof_no_newline: ok [1 WRITE lines=1 noeol=false ["hi"]]
+concat_two_requests: request-trailing-data req_line=5
+concat_other_tag: request-trailing-data req_line=5
+e1_write: ok [1 WRITE lines=9 noeol=false ["Title" "=======" "<<<<<<< HEAD" "x" ">>>>>>> b" "@@@ OLD abcd" "@@@ END abcd ✓" "@@END ✓" "  @@@ DONE 9f2c"]]
+e1_same_tag_old_in_write: request-syntax req_line=3 block=1
+e1_same_tag_done_in_write: request-syntax req_line=4
+collision_end_in_body: request-syntax req_line=3 block=1
+collision_end_in_body_cut: request-syntax req_line=3 block=1
+collision_end_no_check_in_body: request-syntax req_line=2 block=1
+second_write_in_open_block: request-syntax req_line=3 block=1
+second_write: request-syntax req_line=4 block=2
+mixed_newlines: ok [1 WRITE lines=2 noeol=false ["a" "b"]]
+data_cr_at_line_end: ok [1 WRITE lines=1 noeol=false ["a\r"]]
+noeol_final_cr: ok [1 WRITE lines=1 noeol=true ["abc\r"]]
+cr_at_eof_in_body: request-truncated
+long_line_70000: ok [1 WRITE lines=1 len=70000]
+e2_write_noeol: ok [1 WRITE lines=2 noeol=true ["x = 1" "print(x)"]]
+e2_write_add_eol: ok [1 WRITE lines=2 noeol=false ["x = 1" "print(x)"]]
+noeol_last_empty: ok [1 WRITE lines=2 noeol=true ["abc" ""]]
+write_zero_lines: ok [1 WRITE lines=0 noeol=false []]
+write_one_empty_line: ok [1 WRITE lines=1 noeol=false [""]]
+e2_replace: ok [1 OLD line=0 ["print(x)"] NEW ["print(x + 1)"]]
+line_ok: ok [1 OLD line=12 ["a"] NEW ["b"]]
+line_zero: request-syntax req_line=1 block=1
+line_leading_zero: request-syntax req_line=1 block=1
+line_10_digits: request-syntax req_line=1 block=1
+first_line_dot: request-syntax req_line=1 block=1
+blank_between_blocks: ok [1 OLD line=0 ["a"] NEW ["b"]] [2 OLD line=3 ["c"] NEW ["d"]]
+text_between_blocks: request-syntax req_line=6
+bad_line_in_block2: request-syntax req_line=6 block=2
+write_in_out_replace: request-syntax req_line=6 block=2
+missing_done: request-syntax req_line=5 block=1
+missing_done_end_eof: request-syntax req_line=3 block=1
+missing_done_and_end_typo: request-truncated
+missing_new: request-syntax req_line=3 block=1
+wrong_kind_write_cmd: request-syntax req_line=1 block=1
+wrong_kind_replace_cmd: request-syntax req_line=1 block=1
+utf16le_bom: request-encoding req_line=1
+utf16le_no_bom: request-syntax req_line=1
+utf16le_no_bom_leading_lf: request-syntax req_line=2
+invalid_mid: request-encoding req_line=3 block=1
+fence: request-syntax req_line=1
+empty_sections: ok [1 OLD line=0 [] NEW []]
+trailing_space_marker: request-syntax req_line=5 block=1
+leading_blank_lines: ok [1 WRITE lines=1 noeol=false ["a"]]
+short_tag: request-syntax req_line=1
+other_tag_end_last: request-syntax req_line=4
+bad_open_option: request-syntax req_line=1 block=1
+lone_cr_request: request-syntax req_line=1 block=1
+r2_e1_done_end_in_body: request-trailing-data req_line=5
+r2_e1_done_end_in_body_cut: ok [1 WRITE lines=1 noeol=false ["a"]]
+r2_e1_replace_markers_in_new: ok [1 OLD line=0 ["a"] NEW ["b"]] [2 OLD line=0 ["x"] NEW ["y"]]
+r2_enc_in_block2_old: request-encoding req_line=7 block=2
+r2_enc_in_new: request-encoding req_line=4 block=1
+r2_enc_between_blocks: request-encoding req_line=6
+r2_enc_old_marker_out: request-encoding req_line=6 block=2
+r2_enc_first_line_text: request-encoding req_line=1
+r2_enc_first_line_marker: request-encoding req_line=1 block=1
+r2_noeol_one_empty_line: ok [1 WRITE lines=1 noeol=true [""]]
+crlf_body_kept_as_lines: ok [1 OLD line=0 ["a"] NEW ["b"]]
+SWEEP write: 52 prefixes, 0 violations
+SWEEP write_noeol_crlf: prefix 63/64 tail="ND 9f2c ✓\r" -> request-trailing-data req_line=5 block=0
+SWEEP write_noeol_crlf: 64 prefixes, 1 violations
+SWEEP write_bom_korean: 56 prefixes, 0 violations
+SWEEP replace_two_blocks: 150 prefixes, 0 violations
+SWEEP replace_crlf: prefix 73/74 tail="ND 9f2c ✓\r" -> request-trailing-data req_line=6 block=0
+SWEEP replace_crlf: 74 prefixes, 1 violations
+SWEEP e1_write: 87 prefixes, 0 violations

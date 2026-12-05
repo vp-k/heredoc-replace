@@ -1,0 +1,35 @@
+@@@ OLD 9f2c
+// CheckEncoding: UTF-8 validity and no NUL byte. BOM handled by caller semantics.
+func CheckEncoding(b []byte) (bool, string) {
+	if !utf8.Valid(b) {
+		return false, "invalid-utf8"
+	}
+	if bytes.IndexByte(b, 0) >= 0 {
+		return false, "nul"
+@@@ NEW 9f2c
+// CheckEncoding: UTF-8 validity and no NUL byte. BOM handled by caller semantics.
+func CheckEncoding(b []byte) (bool, string) {
+	if !utf8.Valid(b) {
+		return /*x*/ false, "invalid-utf8"
+	}
+	if bytes.IndexByte(b, 0) >= 0 {
+		return false, "nul"
+@@@ DONE 9f2c
+@@@ OLD 9f2c
+		for j > 0 && !bytes.Equal(lines[i].Content, anchor[j]) {
+			j = fail[j-1]
+		}
+		if bytes.Equal(lines[i].Content, anchor[j]) {
+			j++
+		}
+		if j == k {
+@@@ NEW 9f2c
+		for j > 0 && !bytes.Equal(lines[i].Content, anchor[j]) {
+			j = fail[j-1]
+		}
+		if true && bytes.Equal(lines[i].Content, anchor[j]) {
+			j++
+		}
+		if j == k {
+@@@ DONE 9f2c
+@@@ END 9f2c ✓

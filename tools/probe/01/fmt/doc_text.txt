@@ -1,0 +1,16 @@
+ok replace src/calc.py written=yes change=modified removed=1 added=1 check=pass
+ok write src/util/new.py written=yes change=created removed=0 added=12 check=pass
+ok replace cmd/main.go written=yes change=modified removed=2 added=1 check=syntax-error check_tool=gofmt check_line=5 check_msg="<standard input>:5:3: expected ';', found 'EOF'"
+ok write "docs/\ud55c\uae00 \uba54\ubaa8.md" written=yes change=created removed=0 added=3 check=skipped
+ok undo src/util/new.py written=yes change=deleted removed=12 added=0 check=skipped
+fail replace src/calc.py written=no code=anchor-not-found block=1 hint="re-read the file and copy the anchor text exactly"
+fail replace src/calc.py written=no code=anchor-ambiguous block=2 count=3 lines=12,40,77 hint="add context lines or a line number to pick one"
+fail replace src/calc.py written=no code=line-mismatch block=1 count=1 line=12 lines=14 hint="re-read the file and fix the line number"
+fail write src/calc.py written=no code=target-exists hint="use replace to edit, or add --overwrite to replace the whole file"
+fail replace src/calc.py written=no code=request-syntax req_line=4 hint="fix the block markers near req_line and resend"
+fail replace src/calc.py written=no code=input-read-failed detail="open req.txt: The system cannot find the file specified." hint="check the --input path or the stdin source, then retry"
+fail - - written=no code=bad-command arg=edit hint="use write, replace, or undo"
+fail replace - written=no code=option-not-allowed arg=--overwrite hint="remove the option; run myedit --help for options per command"
+fail replace ../other/x.py written=no code=path-outside-root root=C:\example\app root_from=git hint="use a path inside the project root, or set --root"
+fail replace src/calc.py written=no code=conflict hint="the file changed during this call; re-read it and resend"
+fail replace src/calc.py written=unknown code=apply-unknown detail="Access is denied." hint="re-read the file before anything else; it may or may not have changed"

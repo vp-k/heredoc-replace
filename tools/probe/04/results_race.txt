@@ -1,0 +1,6 @@
+race ReplaceFileW+bak reader-RWD writes=1000 writer-errors=map[] | reader ok=46240 notfound=32710 busy=16395 other=0 badcontent=0 final=V-1000
+race ReplaceFileW     reader-RWD writes=1000 writer-errors=map[] | reader ok=35194 notfound=41956 busy=15742 other=0 badcontent=0 final=V-1000
+race Root.Rename      reader-RWD writes=1000 writer-errors=map[errno=5 Access is denied.:1] | reader ok=8331 notfound=0 busy=0 other=0 badcontent=0 final=V-1000
+race ReplaceFileW+bak reader-RW  writes=1000 writer-errors=map[errno=32 The process cannot access the file because it is being used by another process.:502] | reader ok=12014 notfound=30992 busy=86116 other=0 badcontent=0 final=V-1000
+race ReplaceFileW     reader-RW  writes=1000 writer-errors=map[errno=32 The process cannot access the file because it is being used by another process.:479] | reader ok=10783 notfound=27520 busy=88944 other=0 badcontent=0 final=V-0999
+race Root.Rename      reader-RW  writes=1000 writer-errors=map[errno=5 Access is denied.:456] | reader ok=17564 notfound=0 busy=16676 other=0 badcontent=0 final=V-0999

@@ -1,0 +1,20 @@
+{"status":"ok","command":"replace","path":"src/calc.py","written":"yes","change":"modified","removed":1,"added":1,"check":"pass"}
+{"status":"ok","command":"write","path":"src/util/new.py","written":"yes","change":"created","removed":0,"added":12,"check":"pass"}
+{"status":"ok","command":"replace","path":"cmd/main.go","written":"yes","change":"modified","removed":2,"added":1,"check":"syntax-error","check_tool":"gofmt","check_line":5,"check_msg":"<standard input>:5:3: expected ';', found 'EOF'"}
+{"status":"ok","command":"write","path":"docs/\ud55c\uae00 \uba54\ubaa8.md","written":"yes","change":"created","removed":0,"added":3,"check":"skipped"}
+{"status":"ok","command":"undo","path":"src/util/new.py","written":"yes","change":"deleted","removed":12,"added":0,"check":"skipped"}
+{"status":"ok","command":"replace","path":"cmd/server.go","written":"yes","change":"modified","removed":4,"added":9,"check":"timeout","check_tool":"gofmt"}
+{"status":"fail","command":"replace","path":"src/calc.py","written":"no","check":"skipped","code":"anchor-not-found","block":1,"hint":"re-read the file and copy the anchor text exactly"}
+{"status":"fail","command":"replace","path":"src/calc.py","written":"no","check":"skipped","code":"anchor-ambiguous","block":2,"count":3,"lines":[12,40,77],"hint":"add context lines or a line number to pick one"}
+{"status":"fail","command":"replace","path":"src/calc.py","written":"no","check":"skipped","code":"line-mismatch","block":1,"count":1,"line":12,"lines":[14],"hint":"re-read the file and fix the line number"}
+{"status":"fail","command":"write","path":"src/calc.py","written":"no","check":"skipped","code":"target-exists","hint":"use replace to edit, or add --overwrite to replace the whole file"}
+{"status":"fail","command":"replace","path":"src/calc.py","written":"no","check":"skipped","code":"request-syntax","req_line":4,"hint":"check the block markers against the request format and resend"}
+{"status":"fail","command":"replace","path":"src/calc.py","written":"no","check":"skipped","code":"input-read-failed","detail":"GetFileAttributesEx req.txt: The system cannot find the file specified.","hint":"check the --input path or the stdin source, then retry"}
+{"status":"fail","command":null,"path":null,"written":"no","check":"skipped","code":"bad-command","arg":"edit","hint":"use write, replace, or undo, as myedit <command> <path>"}
+{"status":"fail","command":"undo","path":null,"written":"no","check":"skipped","code":"option-not-allowed","arg":"--root","hint":"remove the option; it does not apply to this command"}
+{"status":"fail","command":"replace","path":"../other/x.py","written":"no","check":"skipped","code":"path-outside-root","root":"C:\\example\\app","root_from":"git","hint":"use a path inside the project root; to change the root, pass --root or set MYEDIT_ROOT"}
+{"status":"fail","command":"replace","path":"src/calc.py","written":"no","check":"skipped","code":"conflict","hint":"the file changed during this call; re-read it and resend"}
+{"status":"fail","command":"replace","path":"src/calc.py","written":"no","check":"skipped","code":"apply-failed","cleanup":"failed","detail":"Access is denied.","hint":"this call left the file unchanged; read detail and retry"}
+{"status":"fail","command":"replace","path":"src/calc.py","written":"unknown","check":"skipped","code":"apply-unknown","detail":"Access is denied.","hint":"re-read the file before anything else; do not assume its content"}
+{"status":"fail","command":"undo","path":"src/util/new.py","written":"yes","change":"deleted","removed":12,"added":0,"check":"skipped","code":"post-write-failed","detail":"Access is denied.","hint":"the file was written but a later step failed; re-read it; do not resend this call or undo this file"}
+{"status":"fail","command":"replace","path":"cmd/main.go","written":"yes","change":"modified","removed":2,"added":1,"check":"syntax-error","check_tool":"gofmt","check_line":5,"check_msg":"<standard input>:5:3: expected ';', found 'EOF'","code":"post-write-failed","detail":"Access is denied.","hint":"the file was written but a later step failed; re-read it; do not resend this call or undo this file"}

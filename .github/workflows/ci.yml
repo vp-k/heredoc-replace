@@ -1,0 +1,141 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
+
+permissions:
+  contents: read
+
+env:
+  CGO_ENABLED: '0'
+  GOTOOLCHAIN: local
+  GOMAXPROCS: '1'
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    if: github.event_name != 'schedule'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: windows-amd64, os: windows-latest, shells: '1'}
+          - {name: linux-amd64, os: ubuntu-latest, shells: '1'}
+          - {name: macos-arm64, os: macos-latest, shells: '1'}
+          - {name: windows-arm64, os: windows-11-arm}
+          - {name: linux-arm64, os: ubuntu-24.04-arm}
+          - {name: macos-amd64, os: macos-15-intel}
+    runs-on: ${{ matrix.os }}
+    env:
+      MYEDIT_TEST_SHELLS: ${{ matrix.shells }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.5'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.16.0'
+      - name: Record legacy Node directory
+        shell: pwsh
+        run: |
+          "MYEDIT_CI_NODE_OLD=$(Split-Path (Get-Command node).Source)" >> $env:GITHUB_ENV
+          node --version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Install isolated TypeScript versions
+        shell: pwsh
+        run: ./tools/ci/checkers.ps1
+      - name: Install primary Linux dependencies
+        if: matrix.name == 'linux-amd64'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y zsh xfsprogs btrfs-progs dosfstools exfatprogs openssh-server
+      - name: Record environment
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          go version
+          go env GOOS GOARCH
+          python --version
+          node --version
+          if ($IsWindows) {
+            $gitBash = Join-Path (Split-Path (Split-Path (Get-Command git.exe).Source)) 'usr/bin/bash.exe'
+            & $gitBash --version
+            powershell.exe -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'
+            cmd.exe /c ver
+            $PSVersionTable.PSVersion.ToString()
+            $tempRoot = [IO.Path]::GetPathRoot($env:RUNNER_TEMP)
+            $tempDrive = [IO.DriveInfo]::new($tempRoot)
+            if ($tempDrive.DriveFormat -ne 'NTFS') { throw 'Runner temp must be on NTFS' }
+            $tempDrive.DriveFormat
+          } else {
+            bash --version
+            $PSVersionTable.PSVersion.ToString()
+            if ($IsMacOS) { df -h $env:RUNNER_TEMP } else { df -T $env:RUNNER_TEMP }
+            if ($env:MYEDIT_TEST_SHELLS) { zsh --version }
+          }
+      - run: go build -p 1 ./...
+      - run: go vet ./...
+      - run: go test -p 1 -parallel 1 -count=1 -v ./...
+      - name: Windows SMB rejection
+        if: matrix.name == 'windows-amd64'
+        shell: pwsh
+        run: ./tools/ci/smb-windows.ps1
+      - name: Linux filesystems
+        if: matrix.name == 'linux-amd64'
+        shell: bash
+        run: bash tools/ci/volumes-linux.sh
+      - name: Linux SSH and Docker transports
+        if: matrix.name == 'linux-amd64'
+        shell: bash
+        run: bash tools/ci/transports-linux.sh
+      - name: macOS filesystems
+        if: matrix.name == 'macos-arm64'
+        shell: bash
+        run: bash tools/ci/volumes-macos.sh
+
+  long:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.5'
+      - run: go test -p 1 -parallel 1 -count=1 -tags myedit_long -timeout 6h -run '^TestLong' -v ./...
+
+  cross-build:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.5'
+      - shell: bash
+        run: |
+          set -euo pipefail
+          for os in windows linux darwin; do
+            for arch in amd64 arm64; do
+              suffix=''
+              if [ "$os" = windows ]; then suffix='.exe'; fi
+              output="$RUNNER_TEMP/myedit-$os-$arch$suffix"
+              GOOS=$os GOARCH=$arch go build -p 1 -trimpath -ldflags '-s -w' -o "$output" ./cmd/myedit
+              wc -c "$output"
+            done
+          done

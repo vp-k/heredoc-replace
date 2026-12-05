@@ -1,0 +1,95 @@
+fs E:\ type=NTFS flags=0x3e72eff maxcomp=255
+path "C:foo"                IsAbs=false Vol="C:"             IsLocal=false Abs=C:\foo
+path "\\foo"                IsAbs=false Vol=""               IsLocal=false Abs=E:\foo
+path "/foo"                 IsAbs=false Vol=""               IsLocal=false Abs=E:\foo
+path "C:\\foo"              IsAbs=true  Vol="C:"             IsLocal=false Abs=C:\foo
+path "\\\\?\\C:\\foo"       IsAbs=true  Vol="\\\\?\\C:"      IsLocal=false Abs=\\?\C:\foo
+path "\\\\.\\C:\\foo"       IsAbs=true  Vol="\\\\.\\C:"      IsLocal=false Abs=\\.\C:\foo
+path "\\\\server\\share\\foo" IsAbs=true  Vol="\\\\server\\share" IsLocal=false Abs=\\server\share\foo
+path "NUL"                  IsAbs=false Vol=""               IsLocal=false Abs=\\.\NUL
+path "nul.txt"              IsAbs=false Vol=""               IsLocal=true  Abs=<probe>\04\nul.txt
+path "foo\\COM1"            IsAbs=false Vol=""               IsLocal=false Abs=<probe>\04\foo\COM1
+path "foo\\COM1.txt"        IsAbs=false Vol=""               IsLocal=true  Abs=<probe>\04\foo\COM1.txt
+path "a.txt:s"              IsAbs=false Vol=""               IsLocal=false Abs=<probe>\04\a.txt:s
+path "a.txt::$DATA"         IsAbs=false Vol=""               IsLocal=false Abs=<probe>\04\a.txt::$DATA
+path "foo."                 IsAbs=false Vol=""               IsLocal=true  Abs=<probe>\04\foo
+path "foo "                 IsAbs=false Vol=""               IsLocal=true  Abs=<probe>\04\foo
+path "..\\x"                IsAbs=false Vol=""               IsLocal=false Abs=<probe>\x
+path "COM¹"                 IsAbs=false Vol=""               IsLocal=false Abs=\\.\COM¹
+path "a/b"                  IsAbs=false Vol=""               IsLocal=true  Abs=<probe>\04\a\b
+replace ReplaceFileW holder=none     err=ok | while-held: target=NEW tmp=<missing> dir=[t.txt] | after-close: target=NEW tmp=<missing> dir=[t.txt] | id=tmp-id
+replace ReplaceFileW holder=R        err=errno=32 The process cannot access the file because it is being used by another process. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+replace ReplaceFileW holder=RW       err=errno=32 The process cannot access the file because it is being used by another process. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+replace ReplaceFileW holder=RD       err=ok | while-held: target=NEW tmp=<missing> dir=[t.txt] | after-close: target=NEW tmp=<missing> dir=[t.txt] | id=tmp-id
+replace ReplaceFileW holder=RWD      err=ok | while-held: target=NEW tmp=<missing> dir=[t.txt] | after-close: target=NEW tmp=<missing> dir=[t.txt] | id=tmp-id
+replace ReplaceFileW holder=readonly err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+attr    ReplaceFileW err=ok | target-before: attrs=0x2 dacl=D:P(A;;FA;;;WD) | tmp-before: attrs=0x20 dacl=D:AI(A;ID;0x1301bf;;;S-1-5-21-2681791633-2747334242-1566458130-1003)(A;ID;0x1301bf;;;S-1-5-21-376141218-1669254322-733779318-2669299067)(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1301bf;;;AU)(A;ID;0x1200a9;;;BU) | after: attrs=0x22 dacl=D:PAI(A;;FA;;;WD) ads=Z content=NEW
+replace MoveFileExW  holder=none     err=ok | while-held: target=NEW tmp=<missing> dir=[t.txt] | after-close: target=NEW tmp=<missing> dir=[t.txt] | id=tmp-id
+replace MoveFileExW  holder=R        err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+replace MoveFileExW  holder=RW       err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+replace MoveFileExW  holder=RD       err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+replace MoveFileExW  holder=RWD      err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+replace MoveFileExW  holder=readonly err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+attr    MoveFileExW  err=ok | target-before: attrs=0x2 dacl=D:P(A;;FA;;;WD) | tmp-before: attrs=0x20 dacl=D:AI(A;ID;0x1301bf;;;S-1-5-21-2681791633-2747334242-1566458130-1003)(A;ID;0x1301bf;;;S-1-5-21-376141218-1669254322-733779318-2669299067)(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1301bf;;;AU)(A;ID;0x1200a9;;;BU) | after: attrs=0x20 dacl=D:AI(A;ID;0x1301bf;;;S-1-5-21-2681791633-2747334242-1566458130-1003)(A;ID;0x1301bf;;;S-1-5-21-376141218-1669254322-733779318-2669299067)(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1301bf;;;AU)(A;ID;0x1200a9;;;BU) ads=<missing> content=NEW
+replace os.Rename    holder=none     err=ok | while-held: target=NEW tmp=<missing> dir=[t.txt] | after-close: target=NEW tmp=<missing> dir=[t.txt] | id=tmp-id
+replace os.Rename    holder=R        err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+replace os.Rename    holder=RW       err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+replace os.Rename    holder=RD       err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+replace os.Rename    holder=RWD      err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+replace os.Rename    holder=readonly err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+attr    os.Rename    err=ok | target-before: attrs=0x2 dacl=D:P(A;;FA;;;WD) | tmp-before: attrs=0x20 dacl=D:AI(A;ID;0x1301bf;;;S-1-5-21-2681791633-2747334242-1566458130-1003)(A;ID;0x1301bf;;;S-1-5-21-376141218-1669254322-733779318-2669299067)(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1301bf;;;AU)(A;ID;0x1200a9;;;BU) | after: attrs=0x20 dacl=D:AI(A;ID;0x1301bf;;;S-1-5-21-2681791633-2747334242-1566458130-1003)(A;ID;0x1301bf;;;S-1-5-21-376141218-1669254322-733779318-2669299067)(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1301bf;;;AU)(A;ID;0x1200a9;;;BU) ads=<missing> content=NEW
+replace Root.Rename  holder=none     err=ok | while-held: target=NEW tmp=<missing> dir=[t.txt] | after-close: target=NEW tmp=<missing> dir=[t.txt] | id=tmp-id
+replace Root.Rename  holder=R        err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+replace Root.Rename  holder=RW       err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+replace Root.Rename  holder=RD       err=ok | while-held: target=NEW tmp=<missing> dir=[t.txt] | after-close: target=NEW tmp=<missing> dir=[t.txt] | id=tmp-id
+replace Root.Rename  holder=RWD      err=ok | while-held: target=NEW tmp=<missing> dir=[t.txt] | after-close: target=NEW tmp=<missing> dir=[t.txt] | id=tmp-id
+replace Root.Rename  holder=readonly err=errno=5 Access is denied. | while-held: target=OLD tmp=NEW dir=[t.tmp,t.txt] | after-close: target=OLD tmp=NEW dir=[t.tmp,t.txt] | id=orig-id
+attr    Root.Rename  err=ok | target-before: attrs=0x2 dacl=D:P(A;;FA;;;WD) | tmp-before: attrs=0x20 dacl=D:AI(A;ID;0x1301bf;;;S-1-5-21-2681791633-2747334242-1566458130-1003)(A;ID;0x1301bf;;;S-1-5-21-376141218-1669254322-733779318-2669299067)(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1301bf;;;AU)(A;ID;0x1200a9;;;BU) | after: attrs=0x20 dacl=D:AI(A;ID;0x1301bf;;;S-1-5-21-2681791633-2747334242-1566458130-1003)(A;ID;0x1301bf;;;S-1-5-21-376141218-1669254322-733779318-2669299067)(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1301bf;;;AU)(A;ID;0x1200a9;;;BU) ads=<missing> content=NEW
+dirhold dir-handle share=RW  rename-grandparent=errno=5 Access is denied. rename-held-dir=errno=32 The process cannot access the file because it is being used by another process. rename-file-inside=ok
+dirhold dir-handle share=RWD rename-grandparent=errno=5 Access is denied. rename-held-dir=ok rename-file-inside=errno=3 The system cannot find the path specified.
+dirhold file-handle share=RWD rename-grandparent=errno=5 Access is denied.
+root mk lrel.txt     ok
+root mk labs.txt     ok
+root mk dlrel        ok
+root mk dlabs        ok
+root mk jin          ok
+root mk jout         ok
+root mk lout.txt     ok
+root mk loutabs.txt  ok
+root inner/a.txt    root.Open=ok | root.Lstat=-rw-rw-rw- ok | os.Lstat=-rw-rw-rw- | final=\\?\<probe>\04\work\rt\R\inner\a.txt | EvalSymlinks=<probe>\04\work\rt\R\inner\a.txt
+root INNER/A.TXT    root.Open=ok | root.Lstat=-rw-rw-rw- ok | os.Lstat=-rw-rw-rw- | final=\\?\<probe>\04\work\rt\R\inner\a.txt | EvalSymlinks=<probe>\04\work\rt\R\inner\a.txt
+root lrel.txt       root.Open=ok | root.Lstat=Lrw-rw-rw- ok | os.Lstat=Lrw-rw-rw- | final=\\?\<probe>\04\work\rt\R\inner\a.txt | EvalSymlinks=<probe>\04\work\rt\R\inner\a.txt
+root labs.txt       root.Open=openat labs.txt: path escapes from parent | root.Lstat=Lrw-rw-rw- ok | os.Lstat=Lrw-rw-rw- | final=\\?\<probe>\04\work\rt\R\inner\a.txt | EvalSymlinks=<probe>\04\work\rt\R\inner\a.txt
+root dlrel/a.txt    root.Open=ok | root.Lstat=-rw-rw-rw- ok | os.Lstat=-rw-rw-rw- | final=\\?\<probe>\04\work\rt\R\inner\a.txt | EvalSymlinks=<probe>\04\work\rt\R\inner\a.txt
+root dlabs/a.txt    root.Open=openat dlabs/a.txt: path escapes from parent | root.Lstat=? statat dlabs/a.txt: path escapes from parent | os.Lstat=-rw-rw-rw- | final=\\?\<probe>\04\work\rt\R\inner\a.txt | EvalSymlinks=<probe>\04\work\rt\R\inner\a.txt
+root jin/a.txt      root.Open=openat jin/a.txt: path escapes from parent | root.Lstat=? statat jin/a.txt: path escapes from parent | os.Lstat=-rw-rw-rw- | final=\\?\<probe>\04\work\rt\R\inner\a.txt | EvalSymlinks=err:errno=3 The system cannot find the path specified.
+root jout/b.txt     root.Open=openat jout/b.txt: path escapes from parent | root.Lstat=? statat jout/b.txt: path escapes from parent | os.Lstat=-rw-rw-rw- | final=\\?\<probe>\04\work\rt\O\b.txt | EvalSymlinks=err:errno=3 The system cannot find the path specified.
+root lout.txt       root.Open=openat lout.txt: path escapes from parent | root.Lstat=Lrw-rw-rw- ok | os.Lstat=Lrw-rw-rw- | final=\\?\<probe>\04\work\rt\O\b.txt | EvalSymlinks=<probe>\04\work\rt\O\b.txt
+root loutabs.txt    root.Open=openat loutabs.txt: path escapes from parent | root.Lstat=Lrw-rw-rw- ok | os.Lstat=Lrw-rw-rw- | final=\\?\<probe>\04\work\rt\O\b.txt | EvalSymlinks=<probe>\04\work\rt\O\b.txt
+root inner/a.txt:s  root.Open=openat inner/a.txt:s: path escapes from parent | root.Lstat=? statat inner/a.txt:s: path escapes from parent | os.Lstat=-rw-rw-rw- | final=\\?\<probe>\04\work\rt\R\inner\a.txt:s | EvalSymlinks=err:errno=123 The filename, directory name, or volume label syntax is incorrect.
+root NUL            root.Open=openat NUL: path escapes from parent | root.Lstat=? statat NUL: path escapes from parent | os.Lstat=Dcrw-rw-rw- | final=final-err:errno=87 The parameter is incorrect. | EvalSymlinks=<probe>\04\work\rt\R\NUL
+root inner/CON.txt  root.Open=errno=2 The system cannot find the file specified. | root.Lstat=? errno=2 The system cannot find the file specified. | os.Lstat=? | final=open-err:errno=2 The system cannot find the file specified. | EvalSymlinks=err:errno=2 The system cannot find the file specified.
+root inner/a.txt.   root.Open=ok | root.Lstat=-rw-rw-rw- ok | os.Lstat=-rw-rw-rw- | final=\\?\<probe>\04\work\rt\R\inner\a.txt | EvalSymlinks=<probe>\04\work\rt\R\inner\a.txt
+root ../O/b.txt     root.Open=openat ../O/b.txt: path escapes from parent | root.Lstat=? statat ../O/b.txt: path escapes from parent | os.Lstat=-rw-rw-rw- | final=\\?\<probe>\04\work\rt\O\b.txt | EvalSymlinks=<probe>\04\work\rt\O\b.txt
+root jin            root.Open=openat jin: path escapes from parent | root.Lstat=?rw-rw-rw- ok | os.Lstat=?rw-rw-rw- | final=\\?\<probe>\04\work\rt\R\inner | EvalSymlinks=<probe>\04\work\rt\R\jin
+root dlabs          root.Open=openat dlabs: path escapes from parent | root.Lstat=Lrw-rw-rw- ok | os.Lstat=Lrw-rw-rw- | final=\\?\<probe>\04\work\rt\R\inner | EvalSymlinks=<probe>\04\work\rt\R\inner
+root labs.txt       root.Open=openat labs.txt: path escapes from parent | root.Lstat=Lrw-rw-rw- ok | os.Lstat=Lrw-rw-rw- | final=\\?\<probe>\04\work\rt\R\inner\a.txt | EvalSymlinks=<probe>\04\work\rt\R\inner\a.txt
+root Rename inner/x.tmp->jin/x.txt renameat inner/x.tmp jin/x.txt: path escapes from parent
+root Readlink jin="<probe>\\04\\work\\rt\\R\\inner" labs="<probe>\\04\\work\\rt\\R\\inner\\a.txt"
+links nlink-before=1
+links os.Link=ok nlink-after=2
+links symlink=ok
+links SameFile(a.txt,b.txt)=true final=\\?\<probe>\04\work\ln\b.txt
+links SameFile(a.txt,A.TXT)=true final=\\?\<probe>\04\work\ln\a.txt
+links SameFile(a.txt,s.txt)=true final=\\?\<probe>\04\work\ln\a.txt
+links SameFile(os.Stat a.txt, f.Stat A.TXT)=true
+links rename keeps tmp id=true
+excl MoveFileExW-noreplace existing: errno=183 Cannot create a file when that file already exists. target=OLD tmp=NEW
+excl Root.Link existing: errno=183 Cannot create a file when that file already exists. target=OLD nlink-tmp=1
+excl Root.OpenFile O_EXCL existing: errno=536870942 file exists
+excl MoveFileExW-noreplace new: ok new=NEW tmp=<missing>
+lock h1=ok
+lock h2-while-h1=errno=33 The process cannot access the file because another process has locked a portion of the file.
+lock h2-after-h1-close=ok
+lock child: child-lock=ok ok
+lock after-child-exit-without-unlock=ok

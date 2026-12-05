@@ -1,0 +1,14 @@
+drace replace   reader-RWD writes=1000 writer-status=map[0xC0000022(dos=5):1] delete-errs=map[] | reader ok=1599 notfound=0 busy=0 other=0 badcontent=0 final=V-1000
+drace noreplace reader-RWD writes=1000 writer-status=map[] delete-errs=map[] | reader ok=4567 notfound=17784 busy=4893 other=0 badcontent=0 final=V-1000
+drace replace   reader-RW  writes=1000 writer-status=map[0xC0000043(dos=32):695] delete-errs=map[] | reader ok=5030 notfound=0 busy=1164 other=0 badcontent=0 final=V-0992
+drace noreplace reader-RW  writes=1000 writer-status=map[0xC0000035(dos=183):737] delete-errs=map[open-0xC0000043(dos=32):737] | reader ok=7406 notfound=4683 busy=3199 other=0 badcontent=0 final=V-0996
+stream open-relative-to-dir name=t.txt:zone status=ok data="ZZ"
+stream open-file status=ok
+stream open-relative-to-file name=:zone status=ok data="ZZ"
+stream list-by-handle ok=true err=errno=0 The operation completed successfully. streams=[::$DATA(3) :zone:$DATA(2)]
+stream create-temp status=ok
+stream create-stream-relative-to-temp status=ok write=ok readback="<read-err errno=32 The process cannot access the file because it is being used by another process.>"
+pin reopen-empty-name-no-share-delete status=ok same-id=true path=\\?\<probe>\04\work\pin\g\p
+pin rename-parent=errno=32 The process cannot access the file because it is being used by another process. rename-grandparent=errno=5 Access is denied.
+pin inside rename-open=ok rename=ok create=ok list=[b.txt,c.tmp]
+pin after-close-of-pin rename-parent-with-go-root-handles-open=ok

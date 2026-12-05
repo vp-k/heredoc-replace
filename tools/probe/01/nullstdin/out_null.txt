@@ -1,0 +1,1 @@
+mode=Dcrw-rw-rw- chardev=true namedpipe=false regular=false size=0

@@ -1,0 +1,8 @@
+r1b-ts5-trace:ts_imp.ts	C:\nvm4w\nodejs\node.exe	exit=0	out=31635B	err=0B	ms=416	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1="======== Resolving module 'lodash' from '<probe>/05/tmp/myedit-check-3308365668/input.ts'. ========"
+r1b-ts5-norepl:ts_good.ts	C:\nvm4w\nodejs\node.exe	exit=0	out=0B	err=0B	ms=419	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1=""
+r1b-ts5-norepl-trace:ts_imp.ts	C:\nvm4w\nodejs\node.exe	exit=0	out=6913B	err=0B	ms=795	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1="======== Resolving module 'lodash' from '<probe>/05/tmp/myedit-check-802806660/input.ts'. ========"
+r1b-ts5:ts_imp.ts	C:\nvm4w\nodejs\node.exe	exit=0	out=0B	err=0B	ms=442	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1=""
+r1b-ts7-trace:ts_imp.ts	C:\nvm4w\nodejs\node.exe	exit=0	out=6443B	err=0B	ms=743	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1="======== Resolving module 'lodash' from '<probe>/05/tmp/myedit-check-1454443313/input.ts'. ========"
+r1b-ts7-norepl:ts_good.ts	C:\nvm4w\nodejs\node.exe	exit=0	out=0B	err=0B	ms=239	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1=""
+r1b-ts7-norepl-trace:ts_imp.ts	C:\nvm4w\nodejs\node.exe	exit=0	out=6443B	err=0B	ms=204	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1="======== Resolving module 'lodash' from '<probe>/05/tmp/myedit-check-1864348373/input.ts'. ========"
+r1b-ts7:ts_imp.ts	C:\nvm4w\nodejs\node.exe	exit=0	out=0B	err=0B	ms=203	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1=""

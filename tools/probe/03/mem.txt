@@ -1,0 +1,18 @@
+== mem base                 in=   0.0 MiB out=   0.0 MiB peakWS=    5.3 MiB peakCommit=   11.8 MiB time=    0.6 ms
+   removed=3 added=3 exact=true
+== mem replace40            in=  38.1 MiB out=  38.1 MiB peakWS=  400.6 MiB peakCommit=  407.1 MiB time=  655.6 ms
+   removed=1 added=1 exact=true same-size=true
+== mem overwrite40          in=  38.1 MiB out=  38.1 MiB peakWS=  351.7 MiB peakCommit=  358.5 MiB time=  412.6 ms
+   removed=1000000 added=1000000 exact=false
+== mem overwrite40shuffled  in=  38.1 MiB out=  38.1 MiB peakWS=  713.9 MiB peakCommit=  721.9 MiB time= 1902.4 ms
+   removed=1 added=1 exact=true
+== mem longline50           in=  50.0 MiB out=  50.0 MiB peakWS=  219.3 MiB peakCommit=  225.8 MiB time=  123.8 ms
+   removed=1 added=1 exact=true
+== mem longanchor50         in=  50.0 MiB out=   0.0 MiB peakWS=  219.3 MiB peakCommit=  225.8 MiB time=  121.6 ms
+   removed=1000 added=1000 exact=true
+== mem blocks1000           in=  38.1 MiB out=  38.1 MiB peakWS=  443.4 MiB peakCommit=  450.2 MiB time= 7170.9 ms
+   pairs=290
+== mem pair2000             in=   0.0 MiB out=   0.0 MiB peakWS=   38.9 MiB peakCommit=   45.3 MiB time=   39.4 ms
+# 2026-12-02 r2 run
+== mem short1m              in=   6.7 MiB out=   6.7 MiB peakWS=  401.8 MiB peakCommit=  409.5 MiB time= 1169.9 ms
+   removed=1000000 added=1000000 exact=false

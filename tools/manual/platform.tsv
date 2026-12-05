@@ -1,0 +1,2 @@
+날짜	07 시험 항목	OS 및 빌드	셸 및 도구 버전	볼륨 및 권한	명령	기대 결과	관측 결과	판정	증거 파일
+2026-12-05	최소 Windows 빌드의 Ex 교체와 POSIX 삭제	Windows 10 22H2 19045.2006 AMD64	Windows PowerShell 5.1, heredoc-replace 2d8862a	가상 머신의 로컬 NTFS	write → 읽기 핸들 유지 → patch → undo, 별도 파일 write → 읽기 핸들 유지 → undo	교체 후 경로에서 새 바이트를 읽고 삭제 후 경로가 사라짐. 기존 핸들에서는 원래 바이트를 읽음	두 연산과 undo 복구 성공, 후보 바이너리 SHA-256 일치	통과	../../docs/evidence/windows10-release-2026-12-05.txt

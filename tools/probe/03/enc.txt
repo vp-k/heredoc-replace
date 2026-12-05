@@ -1,0 +1,21 @@
+== enc ascii                          hex=61 62 63 0A                  utf8.Valid=true  accept=true  
+== enc utf8 bom                       hex=EF BB BF 61 62 63 0A         utf8.Valid=true  accept=true  
+== enc korean                         hex=ED 95 9C EA B8 80 0A         utf8.Valid=true  accept=true  
+== enc empty                          hex=                             utf8.Valid=true  accept=true  
+== enc utf16le bom                    hex=FF FE 61 00 0A 00            utf8.Valid=false accept=false invalid-utf8
+== enc utf16be bom                    hex=FE FF 00 61 00 0A            utf8.Valid=false accept=false invalid-utf8
+== enc utf32le bom                    hex=FF FE 00 00 61 00 00 00      utf8.Valid=false accept=false invalid-utf8
+== enc utf32be bom                    hex=00 00 FE FF 00 00 00 61      utf8.Valid=false accept=false invalid-utf8
+== enc utf16le no bom 61 00 0a 00     hex=61 00 0A 00                  utf8.Valid=true  accept=false nul
+== enc utf16le no bom korean          hex=5C D5 00 AE                  utf8.Valid=false accept=false invalid-utf8
+== enc utf16be no bom U+C3A9          hex=C3 A9                        utf8.Valid=true  accept=true  
+== enc nul only                       hex=00                           utf8.Valid=true  accept=false nul
+== enc latin1 e9                      hex=63 61 66 E9 0A               utf8.Valid=false accept=false invalid-utf8
+== enc cp949 han                      hex=C7 D1 B1 DB 0A               utf8.Valid=false accept=false invalid-utf8
+== enc overlong nul C0 80             hex=C0 80                        utf8.Valid=false accept=false invalid-utf8
+== enc surrogate ED A0 80             hex=ED A0 80                     utf8.Valid=false accept=false invalid-utf8
+== enc above 10FFFF F4 90 80 80       hex=F4 90 80 80                  utf8.Valid=false accept=false invalid-utf8
+== enc truncated EA B2                hex=EA B2                        utf8.Valid=false accept=false invalid-utf8
+== enc U+FFFD EF BF BD                hex=EF BF BD                     utf8.Valid=true  accept=true  
+== enc U+FEFF mid                     hex=61 EF BB BF 62               utf8.Valid=true  accept=true  
+== enc U+2028                         hex=61 E2 80 A8 62               utf8.Valid=true  accept=true  

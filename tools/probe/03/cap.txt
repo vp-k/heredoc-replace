@@ -1,0 +1,7 @@
+== count a^1000 b^1000 -> b^1000 a^1001: cap removed=2000 added=2001 exact=false D=0 | nocap removed=1000 added=1001 exact=true D=2001
+== pair [x y x z] -> [y x z x]: B->A (0-based) [1 2 3 -1]
+== cap 2000x2000 one CRLF   err="" r5CRLFkept=true sameAsUncapped=true
+== cap 2000x2001 one CRLF   err="change-too-large" r5CRLFkept=false sameAsUncapped=false
+== cap 2000x2001 all LF     err="" r5CRLFkept=false sameAsUncapped=true
+== cap 5000 lines, first and last changed, one CRLF: err="change-too-large"
+== two blocks over cap: err=change-too-large block=1

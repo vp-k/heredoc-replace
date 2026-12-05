@@ -1,0 +1,51 @@
+direct handle-from-os.Root err=ok path=\\?\<probe>\04\work\direct\p
+direct pin rename-parent-by-path-while-held=ok
+direct Ex-replace-posix           holder=none     status=ok | while-held t=NEW tmp=<missing> | after t=NEW tmp=<missing> id=tmp-id attrs=0x20
+direct Ex-replace-posix           holder=R        status=0xC0000043(dos=32) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-replace-posix           holder=RW       status=0xC0000043(dos=32) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-replace-posix           holder=RD       status=ok | while-held t=NEW tmp=<missing> | after t=NEW tmp=<missing> id=tmp-id attrs=0x20
+direct Ex-replace-posix           holder=RWD      status=ok | while-held t=NEW tmp=<missing> | after t=NEW tmp=<missing> id=tmp-id attrs=0x20
+direct Ex-replace-posix           holder=readonly status=0xC0000022(dos=5) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x1
+direct Ex-replace-posix-ignoreRO  holder=none     status=ok | while-held t=NEW tmp=<missing> | after t=NEW tmp=<missing> id=tmp-id attrs=0x20
+direct Ex-replace-posix-ignoreRO  holder=R        status=0xC0000043(dos=32) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-replace-posix-ignoreRO  holder=RW       status=0xC0000043(dos=32) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-replace-posix-ignoreRO  holder=RD       status=ok | while-held t=NEW tmp=<missing> | after t=NEW tmp=<missing> id=tmp-id attrs=0x20
+direct Ex-replace-posix-ignoreRO  holder=RWD      status=ok | while-held t=NEW tmp=<missing> | after t=NEW tmp=<missing> id=tmp-id attrs=0x20
+direct Ex-replace-posix-ignoreRO  holder=readonly status=ok | while-held t=NEW tmp=<missing> | after t=NEW tmp=<missing> id=tmp-id attrs=0x20
+direct Ex-noreplace-posix         holder=none     status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-noreplace-posix         holder=R        status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-noreplace-posix         holder=RW       status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-noreplace-posix         holder=RD       status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-noreplace-posix         holder=RWD      status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-noreplace-posix         holder=readonly status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x1
+direct Ex-noreplace-0             holder=none     status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-noreplace-0             holder=R        status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-noreplace-0             holder=RW       status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-noreplace-0             holder=RD       status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-noreplace-0             holder=RWD      status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct Ex-noreplace-0             holder=readonly status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x1
+direct legacy-noreplace           holder=none     status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct legacy-noreplace           holder=R        status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct legacy-noreplace           holder=RW       status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct legacy-noreplace           holder=RD       status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct legacy-noreplace           holder=RWD      status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x20
+direct legacy-noreplace           holder=readonly status=0xC0000035(dos=183) | while-held t=OLD tmp=NEW | after t=OLD tmp=NEW id=orig-id attrs=0x1
+direct Ex-noreplace-posix-new     holder=none     status=ok | while-held t=NEW tmp=<missing> | after t=NEW tmp=<missing> id=tmp-id attrs=0x20
+direct legacy-noreplace-new       holder=none     status=ok | while-held t=NEW tmp=<missing> | after t=NEW tmp=<missing> id=tmp-id attrs=0x20
+direct create-excl first=ok second=0xC0000035(dos=183)
+stream open-relative-to-dir name=t.txt:zone status=ok data="ZZ"
+stream open-file status=ok
+stream open-relative-to-file name=:zone status=ok data="ZZ"
+stream list-by-handle ok=true err=errno=0 The operation completed successfully. streams=[::$DATA(3) :zone:$DATA(2)]
+stream create-temp status=ok
+stream create-stream-relative-to-temp status=0xC0000043(dos=32) write=ok readback="<missing>"
+readlink mk junction=ok
+readlink mk abs-symlink=ok
+readlink mk rel-symlink=ok
+readlink j         os.Readlink="<probe>\\04\\work\\rl\\inner" err=ok lstat=?rw-rw-rw- attrs=0x410 tag=0xA0000003
+readlink labs.txt  os.Readlink="<probe>\\04\\work\\rl\\inner\\a.txt" err=ok lstat=Lrw-rw-rw- attrs=0x420 tag=0xA000000C
+readlink lrel.txt  os.Readlink="inner\\a.txt" err=ok lstat=Lrw-rw-rw- attrs=0x420 tag=0xA000000C
+readlink inner     os.Readlink="" err=errno=4390 The file or directory is not a reparse point. lstat=drwxrwxrwx attrs=0x10 tag=0x00000000
+vol <probe>\04 fs=NTFS flags=0x3e72eff devquery=ok devtype=0x7 characteristics=0x220020 remote=false drivetype=3
+vol C:\Windows                     fs=NTFS flags=0x3e72eff devquery=ok devtype=0x7 characteristics=0x220020 remote=false drivetype=3
+vol \\localhost\C$\Windows         fs=NTFS flags=0xc700fe devquery=ok devtype=0x7 characteristics=0x10 remote=true drivetype=4

@@ -1,0 +1,4 @@
+@@@ WRITE t9k2
+hi
+@@@ DONE t9k2
+@@@ END t9k2 ✓

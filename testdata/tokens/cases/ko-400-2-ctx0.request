@@ -1,0 +1,11 @@
+@@@ OLD 9f2c line=38
+- 맨 앞 3바이트가 UTF-8 BOM `EF BB BF`이면 한 번만 뗀다. 두 번째 BOM은 첫 줄 내용이다.
+@@@ NEW 9f2c
+- 맨 앞 3바이트가 UTF-8 BOM `EF BB BF`이면 한 번만 뗀다. 두 번째 BOM은 첫 줄 내용이다. 추가.
+@@@ DONE 9f2c
+@@@ OLD 9f2c line=213
+- 0줄 앵커는 03이 anchor-empty로 거부한다. 0줄 치환문은 앵커 범위를 지운다.
+@@@ NEW 9f2c
+- 0줄 앵커는 03이 anchor-empty로 거부한다. 0줄 치환문은 앵커 범위를 지운다. 추가.
+@@@ DONE 9f2c
+@@@ END 9f2c ✓

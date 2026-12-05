@@ -1,0 +1,25 @@
+name: 버그 신고
+description: 파일 편집이나 에이전트 연동에서 발견한 문제를 재현할 수 있게 알려 주세요.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 실행 환경
+      description: heredoc-replace --version 결과, 운영체제, 셸을 적어 주세요.
+      placeholder: Windows 11, PowerShell 7, heredoc-replace 버전
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 재현 절차
+      description: 실행 명령과 문제를 재현하는 작은 입력 예제를 적어 주세요. 예제에서 자격 증명과 비공개 파일 내용은 제거해 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 기대한 결과와 실제 결과
+      description: 가능하면 종료 코드와 --agent 또는 --json 결과 한 줄을 함께 적어 주세요.
+    validations:
+      required: true

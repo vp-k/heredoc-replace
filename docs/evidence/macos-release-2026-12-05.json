@@ -1,0 +1,920 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-12-05T10:17:22.696391+00:00",
+  "source_commit": "51f0c1cb59672a98ce2f74a0740c4915aecf2392",
+  "scope": "Fresh local macOS ARM64 verification of the renamed CLI; not an all-platform release approval.",
+  "environment": {
+    "go": "go version go1.25.5 darwin/arm64",
+    "python": "Python 3.13.14",
+    "node": "v24.22.3",
+    "node_old": "v20.16.0",
+    "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin25)",
+    "zsh": "zsh 5.9 (arm64-apple-darwin25.0)",
+    "powershell": "7.7.0",
+    "ts5": "Version 5.9.3",
+    "ts7": "Version 7.0.2",
+    "ts_old": "Version 5.5.4",
+    "os": "26.4",
+    "os_build": "25E246",
+    "arch": "arm64"
+  },
+  "execution": {
+    "nice": 19,
+    "GOMAXPROCS": 1,
+    "CGO_ENABLED": 0,
+    "GOTOOLCHAIN": "local",
+    "test_cache": "disabled by -count=1",
+    "temporary_root": "short canonical /private/tmp/me.* outside Git, with current primary group",
+    "tools": "isolated build/ installations; no global tool replacement"
+  },
+  "checks": [
+    {
+      "stage": "build",
+      "command": [
+        "go",
+        "build",
+        "-p",
+        "1",
+        "./..."
+      ],
+      "exit": 0,
+      "seconds": 3.467,
+      "log": "build.log",
+      "status": "pass"
+    },
+    {
+      "stage": "vet",
+      "command": [
+        "go",
+        "vet",
+        "-p",
+        "1",
+        "./..."
+      ],
+      "exit": 0,
+      "seconds": 1.73,
+      "log": "vet.log",
+      "status": "pass"
+    },
+    {
+      "stage": "long",
+      "command": [
+        "go",
+        "test",
+        "-p",
+        "1",
+        "-parallel",
+        "1",
+        "-count=1",
+        "-tags",
+        "myedit_long",
+        "-timeout",
+        "6h",
+        "-run",
+        "^TestLong",
+        "-v",
+        "./..."
+      ],
+      "exit": 0,
+      "seconds": 37.773,
+      "log": "long.log",
+      "status": "pass"
+    },
+    {
+      "stage": "binary",
+      "command": [
+        "go",
+        "build",
+        "-p",
+        "1",
+        "-trimpath",
+        "-ldflags",
+        "-s -w",
+        "-o",
+        "build/heredoc-replace",
+        "./cmd/myedit"
+      ],
+      "exit": 0,
+      "seconds": 2.528,
+      "log": "binary.log",
+      "status": "pass"
+    },
+    {
+      "stage": "cross-darwin-arm64",
+      "command": [
+        "go",
+        "build",
+        "-p",
+        "1",
+        "-trimpath",
+        "-ldflags",
+        "-s -w",
+        "-o",
+        "$REPO/build/macos-release-2026-12-05/heredoc-replace-darwin-arm64",
+        "./cmd/myedit"
+      ],
+      "exit": 0,
+      "seconds": 0.917,
+      "log": "cross-darwin-arm64.log",
+      "status": "pass"
+    },
+    {
+      "stage": "cross-darwin-amd64",
+      "command": [
+        "go",
+        "build",
+        "-p",
+        "1",
+        "-trimpath",
+        "-ldflags",
+        "-s -w",
+        "-o",
+        "$REPO/build/macos-release-2026-12-05/heredoc-replace-darwin-amd64",
+        "./cmd/myedit"
+      ],
+      "exit": 0,
+      "seconds": 2.453,
+      "log": "cross-darwin-amd64.log",
+      "status": "pass"
+    },
+    {
+      "stage": "cross-linux-arm64",
+      "command": [
+        "go",
+        "build",
+        "-p",
+        "1",
+        "-trimpath",
+        "-ldflags",
+        "-s -w",
+        "-o",
+        "$REPO/build/macos-release-2026-12-05/heredoc-replace-linux-arm64",
+        "./cmd/myedit"
+      ],
+      "exit": 0,
+      "seconds": 2.582,
+      "log": "cross-linux-arm64.log",
+      "status": "pass"
+    },
+    {
+      "stage": "cross-linux-amd64",
+      "command": [
+        "go",
+        "build",
+        "-p",
+        "1",
+        "-trimpath",
+        "-ldflags",
+        "-s -w",
+        "-o",
+        "$REPO/build/macos-release-2026-12-05/heredoc-replace-linux-amd64",
+        "./cmd/myedit"
+      ],
+      "exit": 0,
+      "seconds": 2.144,
+      "log": "cross-linux-amd64.log",
+      "status": "pass"
+    },
+    {
+      "stage": "cross-windows-arm64",
+      "command": [
+        "go",
+        "build",
+        "-p",
+        "1",
+        "-trimpath",
+        "-ldflags",
+        "-s -w",
+        "-o",
+        "$REPO/build/macos-release-2026-12-05/heredoc-replace-windows-arm64.exe",
+        "./cmd/myedit"
+      ],
+      "exit": 0,
+      "seconds": 3.285,
+      "log": "cross-windows-arm64.log",
+      "status": "pass"
+    },
+    {
+      "stage": "cross-windows-amd64",
+      "command": [
+        "go",
+        "build",
+        "-p",
+        "1",
+        "-trimpath",
+        "-ldflags",
+        "-s -w",
+        "-o",
+        "$REPO/build/macos-release-2026-12-05/heredoc-replace-windows-amd64.exe",
+        "./cmd/myedit"
+      ],
+      "exit": 0,
+      "seconds": 2.862,
+      "log": "cross-windows-amd64.log",
+      "status": "pass"
+    },
+    {
+      "stage": "cpucheck",
+      "command": [
+        "sh",
+        "tools/cpucheck.sh"
+      ],
+      "exit": 0,
+      "seconds": 0.069,
+      "log": "cpucheck.log",
+      "status": "pass"
+    },
+    {
+      "stage": "tests",
+      "command": [
+        "go",
+        "test",
+        "-p",
+        "1",
+        "-parallel",
+        "1",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "exit": 0,
+      "seconds": 113.393,
+      "log": "tests.log",
+      "status": "pass"
+    },
+    {
+      "stage": "volumes",
+      "command": [
+        "bash",
+        "tools/ci/volumes-macos.sh"
+      ],
+      "exit": 0,
+      "seconds": 35.181,
+      "log": "volumes.log",
+      "status": "pass"
+    }
+  ],
+  "suite": {
+    "tested_packages": [
+      {
+        "name": "myedit/cmd/myedit",
+        "seconds": 0.93
+      },
+      {
+        "name": "myedit/e2e",
+        "seconds": 99.523
+      },
+      {
+        "name": "myedit/internal/boundary",
+        "seconds": 0.421
+      },
+      {
+        "name": "myedit/internal/check",
+        "seconds": 3.395
+      },
+      {
+        "name": "myedit/internal/cli",
+        "seconds": 0.411
+      },
+      {
+        "name": "myedit/internal/codes",
+        "seconds": 0.413
+      },
+      {
+        "name": "myedit/internal/diagnostic",
+        "seconds": 0.724
+      },
+      {
+        "name": "myedit/internal/engine",
+        "seconds": 0.875
+      },
+      {
+        "name": "myedit/internal/request",
+        "seconds": 0.447
+      },
+      {
+        "name": "myedit/internal/result",
+        "seconds": 0.476
+      },
+      {
+        "name": "myedit/internal/safety",
+        "seconds": 0.539
+      },
+      {
+        "name": "myedit/verification",
+        "seconds": 0.529
+      }
+    ],
+    "packages_without_test_files": [
+      "myedit/internal/fault",
+      "myedit/internal/op"
+    ],
+    "top_level_counts": {
+      "pass": 83,
+      "skip": 1
+    },
+    "all_test_node_counts": {
+      "pass": 1021,
+      "skip": 2
+    },
+    "count_note": "Parent tests and subtests are separate nodes; leaf-case counts are used for selected matrices.",
+    "skipped": [
+      {
+        "test": "TestPanicOutcome/retry",
+        "reason": "Windows-only behavior; not a macOS skip or pass"
+      },
+      {
+        "test": "TestWindowsSharingRetries",
+        "reason": "Windows-only behavior; not a macOS skip or pass"
+      }
+    ],
+    "selected_matrices": {
+      "TestShellDelivery": {
+        "passed_leaf_cases": 112,
+        "status": "pass"
+      },
+      "TestShellExitCode": {
+        "passed_leaf_cases": 12,
+        "status": "pass"
+      },
+      "TestCheckerVersionFixtures": {
+        "passed_leaf_cases": 4,
+        "status": "pass"
+      },
+      "TestPatchAndReplaceAlias": {
+        "passed_leaf_cases": 2,
+        "status": "pass"
+      },
+      "TestTokenSamples": {
+        "passed_leaf_cases": 32,
+        "status": "pass"
+      }
+    }
+  },
+  "long_measurements": {
+    "lock-wait": [
+      {
+        "elapsed_ms": "10427",
+        "heap_bytes": "162104"
+      }
+    ],
+    "replacement": [
+      {
+        "os": "darwin",
+        "iterations": "1000",
+        "reads": "21279",
+        "missing": "0",
+        "invalid": "0",
+        "access_denied": "0",
+        "elapsed_ms": "553",
+        "heap_bytes": "2492888"
+      }
+    ],
+    "engine-resources": [
+      {
+        "case": "max-bytes",
+        "elapsed_ms": "54.239",
+        "peak_memory": "216072192",
+        "unit": "bytes",
+        "repetition": "1"
+      },
+      {
+        "case": "max-bytes",
+        "elapsed_ms": "53.391",
+        "peak_memory": "216023040",
+        "unit": "bytes",
+        "repetition": "2"
+      },
+      {
+        "case": "max-bytes",
+        "elapsed_ms": "52.843",
+        "peak_memory": "216072192",
+        "unit": "bytes",
+        "repetition": "3"
+      },
+      {
+        "case": "max-bytes",
+        "elapsed_ms": "50.176",
+        "peak_memory": "216072192",
+        "unit": "bytes",
+        "repetition": "4"
+      },
+      {
+        "case": "max-bytes",
+        "elapsed_ms": "59.895",
+        "peak_memory": "216137728",
+        "unit": "bytes",
+        "repetition": "5"
+      },
+      {
+        "case": "1000-blocks",
+        "elapsed_ms": "1188.968",
+        "peak_memory": "613842944",
+        "unit": "bytes",
+        "repetition": "1"
+      },
+      {
+        "case": "1000-blocks",
+        "elapsed_ms": "1342.228",
+        "peak_memory": "441319424",
+        "unit": "bytes",
+        "repetition": "2"
+      },
+      {
+        "case": "1000-blocks",
+        "elapsed_ms": "1533.182",
+        "peak_memory": "418693120",
+        "unit": "bytes",
+        "repetition": "3"
+      },
+      {
+        "case": "1000-blocks",
+        "elapsed_ms": "1290.801",
+        "peak_memory": "543293440",
+        "unit": "bytes",
+        "repetition": "4"
+      },
+      {
+        "case": "1000-blocks",
+        "elapsed_ms": "1233.547",
+        "peak_memory": "620773376",
+        "unit": "bytes",
+        "repetition": "5"
+      },
+      {
+        "case": "diff-at-2000",
+        "elapsed_ms": "6.484",
+        "peak_memory": "5373952",
+        "unit": "bytes",
+        "repetition": "1"
+      },
+      {
+        "case": "diff-at-2000",
+        "elapsed_ms": "6.539",
+        "peak_memory": "5488640",
+        "unit": "bytes",
+        "repetition": "2"
+      },
+      {
+        "case": "diff-at-2000",
+        "elapsed_ms": "7.120",
+        "peak_memory": "5324800",
+        "unit": "bytes",
+        "repetition": "3"
+      },
+      {
+        "case": "diff-at-2000",
+        "elapsed_ms": "4.359",
+        "peak_memory": "5439488",
+        "unit": "bytes",
+        "repetition": "4"
+      },
+      {
+        "case": "diff-at-2000",
+        "elapsed_ms": "6.763",
+        "peak_memory": "5275648",
+        "unit": "bytes",
+        "repetition": "5"
+      },
+      {
+        "case": "mixed-pair-below",
+        "elapsed_ms": "19.893",
+        "peak_memory": "22528000",
+        "unit": "bytes",
+        "repetition": "1"
+      },
+      {
+        "case": "mixed-pair-below",
+        "elapsed_ms": "20.716",
+        "peak_memory": "22364160",
+        "unit": "bytes",
+        "repetition": "2"
+      },
+      {
+        "case": "mixed-pair-below",
+        "elapsed_ms": "21.573",
+        "peak_memory": "22380544",
+        "unit": "bytes",
+        "repetition": "3"
+      },
+      {
+        "case": "mixed-pair-below",
+        "elapsed_ms": "21.137",
+        "peak_memory": "22396928",
+        "unit": "bytes",
+        "repetition": "4"
+      },
+      {
+        "case": "mixed-pair-below",
+        "elapsed_ms": "23.560",
+        "peak_memory": "22364160",
+        "unit": "bytes",
+        "repetition": "5"
+      },
+      {
+        "case": "mixed-pair-equal",
+        "elapsed_ms": "18.711",
+        "peak_memory": "22396928",
+        "unit": "bytes",
+        "repetition": "1"
+      },
+      {
+        "case": "mixed-pair-equal",
+        "elapsed_ms": "16.946",
+        "peak_memory": "22413312",
+        "unit": "bytes",
+        "repetition": "2"
+      },
+      {
+        "case": "mixed-pair-equal",
+        "elapsed_ms": "16.673",
+        "peak_memory": "22364160",
+        "unit": "bytes",
+        "repetition": "3"
+      },
+      {
+        "case": "mixed-pair-equal",
+        "elapsed_ms": "16.738",
+        "peak_memory": "22298624",
+        "unit": "bytes",
+        "repetition": "4"
+      },
+      {
+        "case": "mixed-pair-equal",
+        "elapsed_ms": "17.178",
+        "peak_memory": "22151168",
+        "unit": "bytes",
+        "repetition": "5"
+      },
+      {
+        "case": "mixed-pair-above",
+        "elapsed_ms": "8.842",
+        "peak_memory": "15007744",
+        "unit": "bytes",
+        "repetition": "1"
+      },
+      {
+        "case": "mixed-pair-above",
+        "elapsed_ms": "4.473",
+        "peak_memory": "15122432",
+        "unit": "bytes",
+        "repetition": "2"
+      },
+      {
+        "case": "mixed-pair-above",
+        "elapsed_ms": "8.899",
+        "peak_memory": "15073280",
+        "unit": "bytes",
+        "repetition": "3"
+      },
+      {
+        "case": "mixed-pair-above",
+        "elapsed_ms": "8.795",
+        "peak_memory": "15138816",
+        "unit": "bytes",
+        "repetition": "4"
+      },
+      {
+        "case": "mixed-pair-above",
+        "elapsed_ms": "4.532",
+        "peak_memory": "15007744",
+        "unit": "bytes",
+        "repetition": "5"
+      }
+    ]
+  },
+  "volumes": {
+    "cases": [
+      {
+        "filesystem": "APFS",
+        "scope": "target",
+        "exit": 0,
+        "result": {
+          "status": "ok",
+          "command": "write",
+          "path": "APFS-target.txt",
+          "written": "yes",
+          "change": "created",
+          "removed": 0,
+          "added": 1,
+          "check": "skipped"
+        }
+      },
+      {
+        "filesystem": "APFS",
+        "scope": "state",
+        "exit": 0,
+        "result": {
+          "status": "ok",
+          "command": "write",
+          "path": "APFS-state.txt",
+          "written": "yes",
+          "change": "created",
+          "removed": 0,
+          "added": 1,
+          "check": "skipped"
+        }
+      },
+      {
+        "filesystem": "HFS+",
+        "scope": "target",
+        "exit": 0,
+        "result": {
+          "status": "ok",
+          "command": "write",
+          "path": "HFS+-target.txt",
+          "written": "yes",
+          "change": "created",
+          "removed": 0,
+          "added": 1,
+          "check": "skipped"
+        }
+      },
+      {
+        "filesystem": "HFS+",
+        "scope": "state",
+        "exit": 0,
+        "result": {
+          "status": "ok",
+          "command": "write",
+          "path": "HFS+-state.txt",
+          "written": "yes",
+          "change": "created",
+          "removed": 0,
+          "added": 1,
+          "check": "skipped"
+        }
+      }
+    ],
+    "procedure": "tools/ci/volumes-macos.sh: write and undo (delete) for target/state scopes; both disk images detached and cleaned; does not represent every safety test on each image"
+  },
+  "smoke": [
+    {
+      "case": "--help",
+      "exit": 0,
+      "output": "heredoc-replace - file edits for coding agents without shell heredocs"
+    },
+    {
+      "case": "--version",
+      "exit": 0,
+      "output": "heredoc-replace v0.0.0-20261205095434-51f0c1cb5967\n"
+    },
+    {
+      "case": "write",
+      "exit": 0,
+      "result": {
+        "status": "ok",
+        "command": "write",
+        "path": "hello.txt",
+        "written": "yes",
+        "change": "created",
+        "removed": 0,
+        "added": 1,
+        "check": "skipped",
+        "exit_code": 0,
+        "next_action": "done"
+      },
+      "sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03"
+    },
+    {
+      "case": "patch",
+      "exit": 0,
+      "result": {
+        "status": "ok",
+        "command": "patch",
+        "path": "hello.txt",
+        "written": "yes",
+        "change": "modified",
+        "removed": 1,
+        "added": 1,
+        "check": "skipped",
+        "exit_code": 0,
+        "next_action": "done"
+      },
+      "sha256": "e258d248fda94c63753607f7c4494ee0fcbe92f1a76bfdac795c9d84101eb317"
+    },
+    {
+      "case": "undo",
+      "exit": 0,
+      "result": {
+        "status": "ok",
+        "command": "undo",
+        "path": "hello.txt",
+        "written": "yes",
+        "change": "modified",
+        "removed": 1,
+        "added": 1,
+        "check": "skipped",
+        "exit_code": 0,
+        "next_action": "done"
+      },
+      "sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03"
+    },
+    {
+      "case": "replace",
+      "exit": 0,
+      "result": {
+        "status": "ok",
+        "command": "replace",
+        "path": "hello.txt",
+        "written": "yes",
+        "change": "modified",
+        "removed": 1,
+        "added": 1,
+        "check": "skipped",
+        "exit_code": 0,
+        "next_action": "done"
+      },
+      "sha256": "e258d248fda94c63753607f7c4494ee0fcbe92f1a76bfdac795c9d84101eb317"
+    },
+    {
+      "case": "undo",
+      "exit": 0,
+      "result": {
+        "status": "ok",
+        "command": "undo",
+        "path": "hello.txt",
+        "written": "yes",
+        "change": "modified",
+        "removed": 1,
+        "added": 1,
+        "check": "skipped",
+        "exit_code": 0,
+        "next_action": "done"
+      },
+      "sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03"
+    },
+    {
+      "case": "amd64-version-under-Rosetta",
+      "exit": 0,
+      "output": "heredoc-replace v0.0.0-20261205095434-51f0c1cb5967\n"
+    }
+  ],
+  "format": {
+    "scope": "Go files in packages returned by go list ./...; nested tools/probe modules and intentional syntax fixtures excluded",
+    "files": 113,
+    "exit": 0,
+    "unformatted": [],
+    "stderr": ""
+  },
+  "runtime_sanity": {
+    "cpucheck_unrestricted_expected_exit": 1,
+    "runtime_deny_pattern_files_checked": 87,
+    "matches": []
+  },
+  "artifacts": [
+    {
+      "name": "heredoc-replace",
+      "bytes": 3004642,
+      "sha256": "3132cdf292404fc23caf74050f6f4f738fe848f4276cdefa98405a5912d1351b"
+    },
+    {
+      "name": "heredoc-replace-darwin-amd64",
+      "bytes": 3140736,
+      "sha256": "a0bf048f470c8c666f3e2d21df16a01cca8f42c52abe32b76d50a223ca772197"
+    },
+    {
+      "name": "heredoc-replace-darwin-arm64",
+      "bytes": 3004642,
+      "sha256": "3132cdf292404fc23caf74050f6f4f738fe848f4276cdefa98405a5912d1351b"
+    },
+    {
+      "name": "heredoc-replace-linux-amd64",
+      "bytes": 3117240,
+      "sha256": "aad3f3337edba1f79f49e07ea436d427cfe2a1896d4c443979b8781705fd2af6"
+    },
+    {
+      "name": "heredoc-replace-linux-arm64",
+      "bytes": 3080376,
+      "sha256": "efdf55a2f994e2cacf171f73f21bef78327dd1e6966e3f39826ccce571c4e194"
+    },
+    {
+      "name": "heredoc-replace-windows-amd64.exe",
+      "bytes": 3465728,
+      "sha256": "082a80c12f6e82347fee3ba5865ce046386c9f6b935fd98a7275797c1377d002"
+    },
+    {
+      "name": "heredoc-replace-windows-arm64.exe",
+      "bytes": 3227648,
+      "sha256": "0261a071801074463aee957b3b57fb3eb639fee9f711a37b298d761f4c8ed8bc"
+    }
+  ],
+  "local_log_directory": "build/macos-release-2026-12-05 (ignored; logs contain local paths)",
+  "local_log_digests": [
+    {
+      "name": "binary.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cpucheck.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cross-darwin-amd64.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cross-darwin-arm64.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cross-linux-amd64.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cross-linux-arm64.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cross-windows-amd64.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cross-windows-arm64.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "long.log",
+      "bytes": 2248,
+      "sha256": "dd1ce344ddedd256034bfbe2f6b0c69c59dc66e7ab29630a23528bf84e2d6345"
+    },
+    {
+      "name": "tests.log",
+      "bytes": 144472,
+      "sha256": "adf5805d3174c249d4860c1a3c9747ffef3843a07f2c65c52f5225b2254275e7"
+    },
+    {
+      "name": "vet.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "volumes.log",
+      "bytes": 4111,
+      "sha256": "017599bad0a000cba9dc51674061ee30a5d826a56fedf2e2af639975f397b88b"
+    }
+  ],
+  "ci": {
+    "run_id": 47506646602,
+    "url": "https://github.com/vp-k/heredoc-replace/actions/runs/47506646602",
+    "source_commit": "51f0c1cb59672a98ce2f74a0740c4915aecf2392",
+    "status": "failed_before_test_steps",
+    "check_annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the Billing & plans section in your settings",
+    "additional_macos_annotation": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+    "queried_check_runs": [
+      145632328366,
+      145632328662
+    ]
+  },
+  "release_status": {
+    "macos_arm64_local_checks": "pass",
+    "all_platform_release": "blocked",
+    "remaining_evidence": [
+      "Native Intel Mac execution (amd64 cross-build and Rosetta --version smoke passed; full Intel runtime suite not run)",
+      "Required Windows/Linux basic, shell, boundary, long and filesystem checks for this source; GitHub runner jobs did not start",
+      "Required manual release cases including minimum Windows build, as specified in docs/07; no new manual results in this run",
+      "Fresh G1 token measurement for the public heredoc-replace patch command; this run checked 32 fixture result hashes, not model or proxy token ratios"
+    ]
+  },
+  "product_source_changed": false,
+  "publication_checks": {
+    "credential_pattern_scan": "pass",
+    "local_user_path_scan": "pass",
+    "scope": [
+      "README.md",
+      "docs/09_macos_release_verification_2026-12-05.md",
+      "docs/evidence/macos-release-2026-12-05.json"
+    ],
+    "note": "Pattern scan of published verification artifacts only; not a whole-repository secret audit."
+  },
+  "tool_download_checksums": [
+    {
+      "archive": "node-v20.16.0-darwin-arm64.tar.gz",
+      "sha256": "fc7355e778b181575153b7dea4879e8021776eeb376c43c50f65893d2ea70aa3",
+      "checksum_source": "https://nodejs.org/dist/v20.16.0/SHASUMS256.txt"
+    },
+    {
+      "archive": "node-v24.22.3-darwin-arm64.tar.gz",
+      "sha256": "ff6e17d4874b76d272212b908cc020d6e815fba5a6c7eaaa06add725840307fd",
+      "checksum_source": "https://nodejs.org/dist/v24.22.3/SHASUMS256.txt"
+    },
+    {
+      "archive": "powershell-7.7.0-osx-arm64.tar.gz",
+      "sha256": "76449f078f30193fce9cdf6610b77fda14f4224cafcbdf230245ec0dab9ef10d",
+      "checksum_source": "https://github.com/PowerShell/PowerShell/releases/download/v7.7.0/hashes.sha256"
+    }
+  ]
+}

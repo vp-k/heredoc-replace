@@ -1,0 +1,4 @@
+attrcopy before target attrs=0x2 dacl=D:P(A;;FA;;;WD) ads=Z
+attrcopy temp-fresh attrs=0x20 dacl=D:AI(A;ID;0x1301bf;;;S-1-5-21-2681791633-2747334242-1566458130-1003)(A;ID;0x1301bf;;;S-1-5-21-376141218-1669254322-733779318-2669299067)(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1301bf;;;AU)(A;ID;0x1200a9;;;BU)
+attrcopy copy attrs=ok dacl=ok ads=ok
+attrcopy Root.Rename err=ok target=NEW attrs=0x22 dacl=D:P(A;;FA;;;WD) ads=Z tmp=<missing>

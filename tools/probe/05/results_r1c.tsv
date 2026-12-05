@@ -1,0 +1,7 @@
+cmdline: C:\Windows\System32\cmd.exe /d /v:off /s /c ""<probe>\05\shimdir\sp ace 한&(x)^!\t.cmd" --noEmit input.ts"
+cmdline: C:\Windows\System32\cmd.exe /d /v:off /s /c ""<probe>\05\shimdir\sp ace 한 (x)\node_modules\.bin\tsc.cmd" --noEmit --noCheck --pretty false --noResolve --skipLibCheck --typeRoots ./no-types input.ts"
+r1c-npmshim:ts_good.ts	C:\Windows\System32\cmd.exe	exit=0	out=0B	err=0B	ms=1558	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1=""
+r1c-npmshim:ts_bad.ts	C:\Windows\System32\cmd.exe	exit=2	out=52B	err=0B	ms=1139	timedout=false	killerr=""	waiterr="exit status 2"	diff=nodiff	rm=""	err1=""	out1="input.ts(2,13): error TS1109: Expression expected."
+cmdline: C:\Windows\System32\cmd.exe /d /v:off /s /c ""<probe>\05\shimdir\amp&dir\node_modules\.bin\tsc.cmd" --noEmit --noCheck --pretty false --noResolve --skipLibCheck --typeRoots ./no-types input.ts"
+r1c-npmshim:ts_good.ts	C:\Windows\System32\cmd.exe	exit=1	out=0B	err=898B	ms=182	timedout=false	killerr=""	waiterr="exit status 1"	diff=nodiff	rm=""	err1="The system cannot find the path specified."	out1=""
+r1c-npmshim:ts_bad.ts	C:\Windows\System32\cmd.exe	exit=1	out=0B	err=898B	ms=196	timedout=false	killerr=""	waiterr="exit status 1"	diff=nodiff	rm=""	err1="The system cannot find the path specified."	out1=""

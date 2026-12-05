@@ -1,0 +1,54 @@
+== big file bytes=40000000 lines=1000000
+== time parse 1M lines                                              27.4 ms
+== time utf8.Valid + NUL scan 1M lines                               5.7 ms
+== time replace 2 blocks at both ends of 1M                        166.9 ms
+== time count after replace 1M                                     346.0 ms
+   removed=3 added=3 exact=true D=0 elim=6 p=1 s=0
+== time count 1M with 1000 scattered edits                         266.4 ms
+   removed=1000 added=1000 exact=true D=0 elim=2000
+== time count shuffled n=10000 cap=1000                              2.0 ms
+   removed=10000 added=10000 exact=false D=0
+== time count shuffled n=10000 cap=2000                              3.5 ms
+   removed=10000 added=10000 exact=false D=0
+== time count shuffled n=10000 cap=5000                             20.1 ms
+   removed=10000 added=10000 exact=false D=0
+== time count shuffled n=100000 cap=1000                            15.3 ms
+   removed=100000 added=100000 exact=false D=0
+== time count shuffled n=100000 cap=2000                            11.8 ms
+   removed=100000 added=100000 exact=false D=0
+== time count shuffled n=100000 cap=5000                            32.8 ms
+   removed=100000 added=100000 exact=false D=0
+== time count shuffled n=1000000 cap=1000                          290.0 ms
+   removed=1000000 added=1000000 exact=false D=0
+== time count shuffled n=1000000 cap=2000                          251.3 ms
+   removed=1000000 added=1000000 exact=false D=0
+== time count shuffled n=1000000 cap=5000                          280.7 ms
+   removed=1000000 added=1000000 exact=false D=0
+== time count a^n b^n vs b^n a^n n=5000 cap=1000                     2.0 ms
+   removed=10000 added=10000 exact=false D=0
+== time count a^n b^n vs b^n a^n n=5000 cap=2000                     4.1 ms
+   removed=10000 added=10000 exact=false D=0
+== time count a^n b^n vs b^n a^n n=5000 cap=5000                    18.8 ms
+   removed=10000 added=10000 exact=false D=0
+== time count a^n b^n vs b^n a^n n=50000 cap=1000                    6.6 ms
+   removed=100000 added=100000 exact=false D=0
+== time count a^n b^n vs b^n a^n n=50000 cap=2000                    8.9 ms
+   removed=100000 added=100000 exact=false D=0
+== time count a^n b^n vs b^n a^n n=50000 cap=5000                   24.9 ms
+   removed=100000 added=100000 exact=false D=0
+== time count a^n b^n vs b^n a^n n=500000 cap=1000                  73.4 ms
+   removed=1000000 added=1000000 exact=false D=0
+== time count a^n b^n vs b^n a^n n=500000 cap=2000                  69.6 ms
+   removed=1000000 added=1000000 exact=false D=0
+== time count a^n b^n vs b^n a^n n=500000 cap=5000                 108.4 ms
+   removed=1000000 added=1000000 exact=false D=0
+== time count realistic overwrite 5000 lines cap=1000                2.0 ms
+   removed=4999 added=4999 exact=false D=0 elim=2434 (dp exact removed=1780 added=1780)
+== time count realistic overwrite 5000 lines cap=2000                2.0 ms
+   removed=1780 added=1780 exact=true D=1126 elim=2434 (dp exact removed=1780 added=1780)
+== time count realistic overwrite 5000 lines cap=5000                1.5 ms
+   removed=1780 added=1780 exact=true D=1126 elim=2434 (dp exact removed=1780 added=1780)
+== time find 1000-line anchor in 1M identical lines                 28.4 ms
+   occurrences=999001 first5=[1 2 3 4 5]
+== time parse 50MiB single line                                      5.9 ms
+   lines=1 len=52428800

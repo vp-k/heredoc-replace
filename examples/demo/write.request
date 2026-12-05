@@ -1,0 +1,8 @@
+@@@ WRITE 7c41a6f0
+[worker]
+timeout=30
+template=$HOME $(date) `date` "EOF"
+[backup]
+timeout=30
+@@@ DONE 7c41a6f0
+@@@ END 7c41a6f0 ✓

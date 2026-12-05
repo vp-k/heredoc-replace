@@ -1,0 +1,8 @@
+combo ReplaceFileW+bak dirheld holder=none err=ok | target=NEW tmp=<missing> bak=OLD dir=[t.bak,t.txt] | target-id=tmp:true bak-id=orig:true
+combo ReplaceFileW+bak dirheld holder=R    err=errno=32 The process cannot access the file because it is being used by another process. | target=OLD tmp=NEW bak=<missing> dir=[t.tmp,t.txt] | target-id=tmp:false bak-id=orig:false
+combo ReplaceFileW+bak dirheld holder=RWD  err=ok | target=NEW tmp=<missing> bak=OLD dir=[t.bak,t.txt] | target-id=tmp:true bak-id=orig:true
+combo MoveFileExW-new dirheld err=ok n.txt=NEW
+combo Root.Remove holder=RW  err=errno=32 The process cannot access the file because it is being used by another process. exists-while-held=true exists-after-close=true
+combo Root.Remove holder=RWD err=ok exists-while-held=false exists-after-close=false
+combo external-write while held share=RD: errno=32 The process cannot access the file because it is being used by another process.
+combo OpenRoot file=open <probe>\04\work\combo_new\w.txt: not a directory missing=errno=2 The system cannot find the file specified.

@@ -1,0 +1,6 @@
+{"status":"ok","command":"replace","path":"src/calc.py","written":"yes","change":"modified","removed":1,"added":1,"check":"pass"}
+{"status":"ok","command":"replace","path":"cmd/main.go","written":"yes","change":"modified","removed":2,"added":1,"check":"syntax-error","check_tool":"gofmt","check_line":5,"check_msg":"<standard input>:5:3: expected ';', found 'EOF'"}
+{"status":"ok","command":"write","path":"docs/\ud55c\uae00 \uba54\ubaa8.md","written":"yes","change":"created","removed":0,"added":3,"check":"skipped"}
+{"status":"fail","command":"replace","path":"src/calc.py","written":"no","code":"anchor-ambiguous","block":2,"count":3,"lines":[12,40,77],"hint":"add context lines or a line number to pick one"}
+{"status":"fail","command":null,"path":null,"written":"no","code":"bad-command","arg":"edit","hint":"use write, replace, or undo"}
+{"status":"fail","command":"replace","path":"src/calc.py","written":"unknown","code":"apply-unknown","detail":"Access is denied.","hint":"re-read the file before anything else; it may or may not have changed"}

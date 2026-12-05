@@ -1,0 +1,12 @@
+tokenizer ~/.cache/huggingface/hub/models--Systran--faster-whisper-small/snapshots\536b0662742c02347bc0e980a01041f333bce120\tokenizer.json
+go 1 line, line= anchor            lines= 532  heredoc tok=  6448 bytes= 12317 | myedit req tok=  116 bytes=  190 resp tok= 26 bytes= 82 | ratio tok=0.022 bytes=0.022
+go 1 line, 3 context lines         lines= 532  heredoc tok=  6448 bytes= 12317 | myedit req tok=  299 bytes=  598 resp tok= 26 bytes= 82 | ratio tok=0.050 bytes=0.055
+go 2 lines apart, line= anchor     lines= 532  heredoc tok=  6453 bytes= 12325 | myedit req tok=  184 bytes=  299 resp tok= 26 bytes= 82 | ratio tok=0.033 bytes=0.031
+go 2 lines apart, 3 context        lines= 532  heredoc tok=  6453 bytes= 12325 | myedit req tok=  543 bytes= 1112 resp tok= 26 bytes= 82 | ratio tok=0.088 bytes=0.097
+ko md 1 line, line= anchor         lines= 603  heredoc tok= 13246 bytes= 36449 | myedit req tok=  163 bytes=  349 resp tok= 26 bytes= 81 | ratio tok=0.014 bytes=0.012
+ko md 1 line, 3 context lines      lines= 603  heredoc tok= 13246 bytes= 36449 | myedit req tok=  430 bytes= 1037 resp tok= 26 bytes= 81 | ratio tok=0.034 bytes=0.031
+go 12-line file, 6 lines, 3 context lines=  12  heredoc tok=   113 bytes=   212 | myedit req tok=  819 bytes= 1392 resp tok= 27 bytes= 81 | ratio tok=7.487 bytes=6.948
+go 12-line file, 6 lines, line=    lines=  12  heredoc tok=   113 bytes=   212 | myedit req tok=  310 bytes=  459 resp tok= 27 bytes= 81 | ratio tok=2.982 bytes=2.547
+gofmt -l sample_engine.go ms (6 runs, first is cold-ish): 45 16 17 21 16 16
+9C556BE0C14F6F28 sample_engine.go
+9B7E9D7C0773E04A sample_ko.md

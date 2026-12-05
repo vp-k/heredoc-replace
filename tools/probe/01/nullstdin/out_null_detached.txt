@@ -1,0 +1,2 @@
+fd=0
+stat-err GetFileType /dev/stdin: The handle is invalid.

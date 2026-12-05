@@ -1,0 +1,35 @@
+## Editing files with myedit
+Use myedit to create or edit files instead of printing whole files.
+- `myedit replace <path>`: change parts of an existing file.
+- `myedit write <path>`: create a new file. If it exists, re-read it before using --overwrite.
+- `myedit write --overwrite <path>`: replace a whole existing file.
+- `myedit undo <path>`: revert this file's last myedit write. No options.
+Request format. No code fences or notes; only blank lines between blocks:
+@@@ OLD 3f9a7c1e
+<anchor: one or more whole lines copied exactly from the file>
+@@@ NEW 3f9a7c1e
+<replacement lines>
+@@@ DONE 3f9a7c1e
+@@@ END 3f9a7c1e ✓
+- One OLD/NEW/DONE block per change, then one END line.
+- write: `@@@ WRITE <tag>`, the content, `@@@ DONE <tag>`, then END.
+- Tag: a new random 8-hex-digit value per request, absent from the content (ignore case).
+- ✓ is U+2713 (UTF-8 E2 9C 93), not ✔ U+2714.
+Sending, in order of preference:
+1. Write the request with your file tool to a new file in the temp dir, outside the repo.
+   Pass `--input=<absolute path>`. On Windows use a drive-letter path, never /tmp.
+2. Bash: `myedit replace <path> <<'MYEDIT_<tag>'` ... `MYEDIT_<tag>`. Quote it; never `<<-`.
+3. PowerShell 7: `@'` ... `'@ | myedit replace <path>`. No content line may start with '@.
+   PowerShell 5.1: --input= only.
+- Without a shell: pass --input or close myedit's stdin, or it never ends.
+- Do not pipe myedit's output. Read its one result line and exit code.
+Anchors: read with `cat -n` or `grep -n`; copy lines without the number prefix, keeping spaces and tabs.
+- To insert, anchor on a neighboring line and repeat it in NEW. Merge blocks that share lines.
+- If an anchor repeats, add context lines or use `@@@ OLD <tag> line=N`.
+Exit codes. Decide by exit code and `code`, never by hint text:
+- 0 done. 10 written with a syntax error: fix it. 11 written, check inconclusive: verify another way.
+- 12 written, a later step failed: re-read; do not resend or undo.
+- 20 fix the command line. 21 fix per `code`, resend. 22 fix per `detail`, retry. 23 retry as is.
+- 30 or any other exit code: re-read the file first; do not undo. No result line: use the exit code.
+- target-encoding, target-too-large, target-hardlink, attr-unpreservable: use another tool.
+- undo needs the same root, MYEDIT_ROOT and account as the write. Avoid --root.

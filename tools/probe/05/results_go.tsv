@@ -1,0 +1,8 @@
+gofmt-l:go_good.go	C:\Program Files\Go\bin\gofmt.exe	exit=0	out=0B	err=0B	ms=630	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1=""
+gofmt-l:go_bad.go	C:\Program Files\Go\bin\gofmt.exe	exit=2	out=0B	err=49B	ms=611	timedout=false	killerr=""	waiterr="exit status 2"	diff=nodiff	rm=""	err1="<standard input>:4:13: expected '}', found 'EOF'"	out1=""
+gofmt-l:go_nopkg.go	C:\Program Files\Go\bin\gofmt.exe	exit=0	out=0B	err=0B	ms=605	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1=""
+gofmt-l:go_bad_ko.go	C:\Program Files\Go\bin\gofmt.exe	exit=2	out=0B	err=52B	ms=534	timedout=false	killerr=""	waiterr="exit status 2"	diff=nodiff	rm=""	err1="<standard input>:4:7: string literal not terminated"	out1=""
+gofmt-l:empty.txt	C:\Program Files\Go\bin\gofmt.exe	exit=0	out=0B	err=0B	ms=396	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1=""
+gofmt-e:go_bad.go	C:\Program Files\Go\bin\gofmt.exe	exit=2	out=0B	err=98B	ms=269	timedout=false	killerr=""	waiterr="exit status 2"	diff=nodiff	rm=""	err1="<standard input>:4:13: expected ';', found 'EOF'"	out1=""
+gofmt-file:go_nopkg.go	C:\Program Files\Go\bin\gofmt.exe	exit=2	out=0B	err=47B	ms=580	timedout=false	killerr=""	waiterr="exit status 2"	diff=~<probe>\05\tmp\myedit-check-4271082744	rm=""	err1="input.go:1:1: expected 'package', found 'func'"	out1=""
+gofmt-bogus	C:\Program Files\Go\bin\gofmt.exe	exit=2	out=0B	err=423B	ms=520	timedout=false	killerr=""	waiterr="exit status 2"	diff=nodiff	rm=""	err1="flag provided but not defined: -zz"	out1=""

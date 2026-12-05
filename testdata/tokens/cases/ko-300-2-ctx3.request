@@ -1,0 +1,35 @@
+@@@ OLD 9f2c
+읽는 법과 stdin 종류는 01_cli_interface_v1.md 참조.
+크기 상한은 결정 목록의 요청 크기 행을 따른다.
+
+- 맨 앞 3바이트가 UTF-8 BOM `EF BB BF`이면 한 번만 뗀다. 두 번째 BOM은 첫 줄 내용이다.
+- 남은 바이트는 RFC 3629의 UTF-8이어야 한다. Go `unicode/utf8`의 판정과 같다.
+- 줄은 LF `0A`에서 나눈다.
+- LF 바로 앞의 CR `0D` 하나는 줄바꿈에 든다. 줄 내용에 넣지 않는다.
+@@@ NEW 9f2c
+읽는 법과 stdin 종류는 01_cli_interface_v1.md 참조.
+크기 상한은 결정 목록의 요청 크기 행을 따른다.
+
+- 맨 앞 3바이트가 UTF-8 BOM `EF BB BF`이면 한 번만 뗀다. 두 번째 BOM은 첫 줄 내용이다. 추가.
+- 남은 바이트는 RFC 3629의 UTF-8이어야 한다. Go `unicode/utf8`의 판정과 같다.
+- 줄은 LF `0A`에서 나눈다.
+- LF 바로 앞의 CR `0D` 하나는 줄바꿈에 든다. 줄 내용에 넣지 않는다.
+@@@ DONE 9f2c
+@@@ OLD 9f2c
+- 첫 표지 앞, 블록 사이, 끝 표지 앞에는 빈 줄만 온다.
+- 그 자리에 다른 줄이 오면 request-syntax다. 설명 글과 코드 울타리 줄도 그렇다.
+- 블록 안에서는 빈 줄도 본문이다.
+- write 요청의 OLD 표지와 replace 요청의 WRITE 표지는 request-syntax다.
+
+### write 요청 예
+
+@@@ NEW 9f2c
+- 첫 표지 앞, 블록 사이, 끝 표지 앞에는 빈 줄만 온다.
+- 그 자리에 다른 줄이 오면 request-syntax다. 설명 글과 코드 울타리 줄도 그렇다.
+- 블록 안에서는 빈 줄도 본문이다.
+- write 요청의 OLD 표지와 replace 요청의 WRITE 표지는 request-syntax다. 추가.
+
+### write 요청 예
+
+@@@ DONE 9f2c
+@@@ END 9f2c ✓

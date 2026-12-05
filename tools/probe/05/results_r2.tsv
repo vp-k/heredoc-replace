@@ -1,0 +1,21 @@
+build crash exit 0
+build acl exit 0
+r2-cov-inherit:node	C:\nvm4w\nodejs\node.exe	exit=0	out=0B	err=0B	ms=130	timedout=false	killerr=""	waiterr=""	diff=+<probe>\05\wt\cov;+<probe>\05\wt\cov\coverage-60392-1796138054090-0.json	rm=""	err1=""	out1=""
+r2-cov-inherit:ts5	C:\nvm4w\nodejs\node.exe	exit=0	out=0B	err=0B	ms=823	timedout=false	killerr=""	waiterr=""	diff=+<probe>\05\tmp\myedit-check-1409643234\node-compile-cache;+<probe>\05\tmp\myedit-check-1409643234\node-compile-cache\v24.22.3-x64-964aae3f;+<probe>\05\tmp\myedit-check-1409643234\node-compile-cache\v24.22.3-x64-964aae3f\035de021;+<probe>\05\wt\cov\coverage-23508-1796138055126-0.json	rm=""	err1=""	out1=""
+cov dir after inherit: 2 files
+r2-cov-allow:node	C:\nvm4w\nodejs\node.exe	exit=0	out=0B	err=0B	ms=127	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1=""
+r2-cov-allow:ts5	C:\nvm4w\nodejs\node.exe	exit=0	out=0B	err=0B	ms=407	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1=""
+cov dir after allow: False
+r2-dcts-ts5:dts_bad.ts	C:\nvm4w\nodejs\node.exe	exit=2	out=286B	err=0B	ms=336	timedout=false	killerr=""	waiterr="exit status 2"	diff=nodiff	rm=""	err1=""	out1="input.d.cts(1,27): error TS1138: Parameter declaration expected."
+r2-dcts-ts7:dts_bad.ts	C:\nvm4w\nodejs\node.exe	exit=2	out=282B	err=0B	ms=169	timedout=false	killerr=""	waiterr="exit status 2"	diff=nodiff	rm=""	err1=""	out1="input.d.cts(1,27): error TS1138: Parameter declaration expected."
+r2-bash:sh_heredoc.sh	C:\Program Files\Git\usr\bin\bash.exe	exit=0	out=0B	err=91B	ms=79	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1="input.sh: line 2: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')"	out1=""
+r2-crash-direct	<probe>\05\r2\crashshim\crash.exe	exit=3221225477	out=0B	err=0B	ms=189	timedout=false	killerr=""	waiterr="exit status 0xc0000005"	diff=nodiff	rm=""	err1=""	out1=""
+cmdline: C:\Windows\system32\cmd.exe /d /e:on /v:off /s /c ""<probe>\05\r2\crashshim\c.cmd" x"
+r2-crash-cmd	C:\Windows\system32\cmd.exe	exit=3221225477	out=0B	err=0B	ms=109	timedout=false	killerr=""	waiterr="exit status 0xc0000005"	diff=nodiff	rm=""	err1=""	out1=""
+cmdline: C:\Windows\system32\cmd.exe /d /e:on /v:off /s /c ""<probe>\05\shimdir\sp ace 한 (x)\node_modules\.bin\tsc.cmd" --noEmit --noCheck --pretty false --noResolve --skipLibCheck --typeRoots ./no-types input.ts"
+r2-npmshim-e:ts_good.ts	C:\Windows\system32\cmd.exe	exit=0	out=0B	err=0B	ms=555	timedout=false	killerr=""	waiterr=""	diff=nodiff	rm=""	err1=""	out1=""
+r2-npmshim-e:ts_bad.ts	C:\Windows\system32\cmd.exe	exit=2	out=52B	err=0B	ms=636	timedout=false	killerr=""	waiterr="exit status 2"	diff=nodiff	rm=""	err1=""	out1="input.ts(2,13): error TS1109: Expression expected."
+acl plain: ok plain
+acl prot: ok D:P(A;OICI;FA;;;S-1-5-21-2681791633-2747334242-1566458130-1001)
+access <probe>\05\r2\shared\plain\input.ts : BUILTIN\Users=Read, Synchronize/inh=True; LAPTOP-V4AOEK1C\CodexSandboxUsers=Modify, Synchronize/inh=True; S-1-5-21-376141218-1669254322-733779318-2669299067=Modify, Synchronize/inh=True; BUILTIN\Administrators=FullControl/inh=True; NT AUTHORITY\SYSTEM=FullControl/inh=True; NT AUTHORITY\Authenticated Users=Modify, Synchronize/inh=True; BUILTIN\Users=ReadAndExecute, Synchronize/inh=True
+access <probe>\05\r2\shared\prot\input.ts : LAPTOP-V4AOEK1C\user01=FullControl/inh=True

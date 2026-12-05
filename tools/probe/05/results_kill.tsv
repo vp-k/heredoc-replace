@@ -1,0 +1,7 @@
+kill-job	<probe>\05\killprobe\tree.cmd	exit=1	out=0B	err=0B	ms=3205	timedout=true	killerr=""	waiterr="exit status 1"	diff=nodiff	rm=""	err1=""	out1=""
+alive-after-job: pid 15596 gone | pid 26424 gone
+kill-direct	<probe>\05\killprobe\tree.cmd	exit=1	out=0B	err=0B	ms=5045	timedout=true	killerr=""	waiterr="exit status 1"	diff=nodiff	rm="unlinkat <probe>\\05\\tmp\\myedit-check-1387246821: The process cannot access the file because it is being used by another process."	err1=""	out1=""
+alive-after-direct: pid 31328 ALIVE | pid 66856 ALIVE
+cleanup killed PID 31328
+kill-taskkill	<probe>\05\killprobe\tree.cmd	exit=1	out=0B	err=0B	ms=3616	timedout=true	killerr=""	waiterr="exit status 1"	diff=nodiff	rm=""	err1=""	out1=""
+alive-after-taskkill: pid 2916 gone | pid 63888 gone

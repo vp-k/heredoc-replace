@@ -1,0 +1,698 @@
+{
+  "schema_version": 1,
+  "measured_date": "2026-12-05",
+  "generated_at": "2026-12-05T08:51:23.584332+00:00",
+  "product_commit": "e2554c0cc852ccb530b90ecb042523fb328c2cde",
+  "binary_sha256": "8f06c6dbf19c4e35cd63502b70d4355ed13cf26b0547d54dfc0b7a1f387c2b10",
+  "environment": {
+    "platform": "macOS-26.4-arm64-arm-64bit",
+    "python": "3.9.6",
+    "codex": "codex-cli 0.172.0",
+    "claude": "2.1.331 (Claude Code)"
+  },
+  "expected_sha256": {
+    "settings.txt": "a295aedea1c75a1a2cfc9ba0f19bd9479792d79754f7e021f28ca1e53a5db819",
+    "services.txt": "82c37dcf84e12c9f746012653d8a17de3dc3e5bd48a8e404764da8af8b727c2e",
+    "large.txt": "5249fb4ba4f9d270c3d430deb3333427a1bd30ef95b58c4e8ce432c6578a3dd8",
+    "created.txt": "1dc41eea83180a669369628d136063985da7dfdbf098537f1f271df91efe2952"
+  },
+  "latest_run_indices": {
+    "codex/native": 0,
+    "claude/native": 1,
+    "codex/myedit-mcp": 10,
+    "claude/myedit-mcp": 3,
+    "codex/heredoc": 4,
+    "claude/heredoc": 5,
+    "codex/myedit-cli": 8,
+    "claude/myedit-cli": 7
+  },
+  "runs": [
+    {
+      "client": "codex",
+      "mode": "native",
+      "attempt": 1,
+      "outcome": "success",
+      "exit": 0,
+      "seconds": 30.268,
+      "file_checks": {
+        "settings.txt": true,
+        "services.txt": true,
+        "large.txt": true,
+        "created.txt": true
+      },
+      "passed_files": 4,
+      "total_files": 4,
+      "extra_files": [],
+      "method_compliant": true,
+      "after_sha256": {
+        "settings.txt": "a295aedea1c75a1a2cfc9ba0f19bd9479792d79754f7e021f28ca1e53a5db819",
+        "services.txt": "82c37dcf84e12c9f746012653d8a17de3dc3e5bd48a8e404764da8af8b727c2e",
+        "large.txt": "5249fb4ba4f9d270c3d430deb3333427a1bd30ef95b58c4e8ce432c6578a3dd8",
+        "created.txt": "1dc41eea83180a669369628d136063985da7dfdbf098537f1f271df91efe2952"
+      },
+      "metrics": {
+        "native_write_calls": 2,
+        "native_file_targets": 4,
+        "failed_native_edits": 0,
+        "mcp_calls_attempted": 0,
+        "mcp_client_rejections": 0,
+        "myedit_mutations": 0,
+        "failed_myedit_mutations": 0,
+        "failed_shell_commands": 1,
+        "heredoc_shell_calls": 0,
+        "api_retries": 0
+      },
+      "usage": {
+        "input_total": 97217,
+        "input_regular": 12097,
+        "input_cached": 85120,
+        "input_cache_write": 0,
+        "output_total": 721,
+        "total": 97938,
+        "model": "CLI default; not reported in JSON events",
+        "reported_list_cost_usd": null
+      },
+      "myedit_results": []
+    },
+    {
+      "client": "claude",
+      "mode": "native",
+      "attempt": 1,
+      "outcome": "success",
+      "exit": 0,
+      "seconds": 13.004,
+      "file_checks": {
+        "settings.txt": true,
+        "services.txt": true,
+        "large.txt": true,
+        "created.txt": true
+      },
+      "passed_files": 4,
+      "total_files": 4,
+      "extra_files": [],
+      "method_compliant": true,
+      "after_sha256": {
+        "settings.txt": "a295aedea1c75a1a2cfc9ba0f19bd9479792d79754f7e021f28ca1e53a5db819",
+        "services.txt": "82c37dcf84e12c9f746012653d8a17de3dc3e5bd48a8e404764da8af8b727c2e",
+        "large.txt": "5249fb4ba4f9d270c3d430deb3333427a1bd30ef95b58c4e8ce432c6578a3dd8",
+        "created.txt": "1dc41eea83180a669369628d136063985da7dfdbf098537f1f271df91efe2952"
+      },
+      "metrics": {
+        "native_write_calls": 4,
+        "native_file_targets": 4,
+        "failed_native_edits": 0,
+        "mcp_calls_attempted": 0,
+        "mcp_client_rejections": 0,
+        "myedit_mutations": 0,
+        "failed_myedit_mutations": 0,
+        "failed_shell_commands": 0,
+        "heredoc_shell_calls": 0,
+        "api_retries": 0
+      },
+      "usage": {
+        "input_total": 16274,
+        "input_regular": 6,
+        "input_cached": 12391,
+        "input_cache_write": 3877,
+        "output_total": 1308,
+        "total": 17582,
+        "model": "claude-opus-5-5",
+        "reported_list_cost_usd": 0.0596782
+      },
+      "myedit_results": []
+    },
+    {
+      "client": "codex",
+      "mode": "myedit-mcp",
+      "attempt": 1,
+      "outcome": "client_timeout_before_myedit_dispatch",
+      "exit": -15,
+      "seconds": 180.178,
+      "file_checks": {
+        "settings.txt": false,
+        "services.txt": false,
+        "large.txt": false,
+        "created.txt": false
+      },
+      "passed_files": 0,
+      "total_files": 4,
+      "extra_files": [],
+      "method_compliant": null,
+      "after_sha256": {
+        "settings.txt": "a18defd5e824691ef0bff46be3c32180b0065e8f9e4088b917d8ca4f5499c03f",
+        "services.txt": "e1646a6b2d1ae2dfac18d4a4bdda6c232784297512ba0106b0988efe07afcb13",
+        "large.txt": "a6c5bd17b86235563f65066a1918c048af602a3becf0273fc61a34c4a46676c0",
+        "created.txt": null
+      },
+      "metrics": {
+        "native_write_calls": 0,
+        "native_file_targets": 0,
+        "failed_native_edits": 0,
+        "mcp_calls_attempted": 0,
+        "mcp_client_rejections": 0,
+        "myedit_mutations": 0,
+        "failed_myedit_mutations": 0,
+        "failed_shell_commands": 0,
+        "heredoc_shell_calls": 0,
+        "api_retries": 0
+      },
+      "usage": null,
+      "myedit_results": []
+    },
+    {
+      "client": "claude",
+      "mode": "myedit-mcp",
+      "attempt": 1,
+      "outcome": "success",
+      "exit": 0,
+      "seconds": 12.228,
+      "file_checks": {
+        "settings.txt": true,
+        "services.txt": true,
+        "large.txt": true,
+        "created.txt": true
+      },
+      "passed_files": 4,
+      "total_files": 4,
+      "extra_files": [],
+      "method_compliant": true,
+      "after_sha256": {
+        "settings.txt": "a295aedea1c75a1a2cfc9ba0f19bd9479792d79754f7e021f28ca1e53a5db819",
+        "services.txt": "82c37dcf84e12c9f746012653d8a17de3dc3e5bd48a8e404764da8af8b727c2e",
+        "large.txt": "5249fb4ba4f9d270c3d430deb3333427a1bd30ef95b58c4e8ce432c6578a3dd8",
+        "created.txt": "1dc41eea83180a669369628d136063985da7dfdbf098537f1f271df91efe2952"
+      },
+      "metrics": {
+        "native_write_calls": 0,
+        "native_file_targets": 0,
+        "failed_native_edits": 0,
+        "mcp_calls_attempted": 4,
+        "mcp_client_rejections": 0,
+        "myedit_mutations": 4,
+        "failed_myedit_mutations": 0,
+        "failed_shell_commands": 0,
+        "heredoc_shell_calls": 0,
+        "api_retries": 0
+      },
+      "usage": {
+        "input_total": 16987,
+        "input_regular": 6,
+        "input_cached": 10543,
+        "input_cache_write": 6438,
+        "output_total": 1153,
+        "total": 18140,
+        "model": "claude-opus-5-5",
+        "reported_list_cost_usd": 0.0766966
+      },
+      "myedit_results": [
+        {
+          "command": "write",
+          "path": "created.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        },
+        {
+          "command": "replace",
+          "path": "settings.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        },
+        {
+          "command": "replace",
+          "path": "services.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        },
+        {
+          "command": "replace",
+          "path": "large.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        }
+      ]
+    },
+    {
+      "client": "codex",
+      "mode": "heredoc",
+      "attempt": 1,
+      "outcome": "success",
+      "exit": 0,
+      "seconds": 26.823,
+      "file_checks": {
+        "settings.txt": true,
+        "services.txt": true,
+        "large.txt": true,
+        "created.txt": true
+      },
+      "passed_files": 4,
+      "total_files": 4,
+      "extra_files": [],
+      "method_compliant": true,
+      "after_sha256": {
+        "settings.txt": "a295aedea1c75a1a2cfc9ba0f19bd9479792d79754f7e021f28ca1e53a5db819",
+        "services.txt": "82c37dcf84e12c9f746012653d8a17de3dc3e5bd48a8e404764da8af8b727c2e",
+        "large.txt": "5249fb4ba4f9d270c3d430deb3333427a1bd30ef95b58c4e8ce432c6578a3dd8",
+        "created.txt": "1dc41eea83180a669369628d136063985da7dfdbf098537f1f271df91efe2952"
+      },
+      "metrics": {
+        "native_write_calls": 0,
+        "native_file_targets": 0,
+        "failed_native_edits": 0,
+        "mcp_calls_attempted": 0,
+        "mcp_client_rejections": 0,
+        "myedit_mutations": 0,
+        "failed_myedit_mutations": 0,
+        "failed_shell_commands": 0,
+        "heredoc_shell_calls": 1,
+        "api_retries": 0
+      },
+      "usage": {
+        "input_total": 57527,
+        "input_regular": 24247,
+        "input_cached": 33280,
+        "input_cache_write": 0,
+        "output_total": 752,
+        "total": 58279,
+        "model": "CLI default; not reported in JSON events",
+        "reported_list_cost_usd": null
+      },
+      "myedit_results": []
+    },
+    {
+      "client": "claude",
+      "mode": "heredoc",
+      "attempt": 1,
+      "outcome": "success",
+      "exit": 0,
+      "seconds": 13.644,
+      "file_checks": {
+        "settings.txt": true,
+        "services.txt": true,
+        "large.txt": true,
+        "created.txt": true
+      },
+      "passed_files": 4,
+      "total_files": 4,
+      "extra_files": [],
+      "method_compliant": true,
+      "after_sha256": {
+        "settings.txt": "a295aedea1c75a1a2cfc9ba0f19bd9479792d79754f7e021f28ca1e53a5db819",
+        "services.txt": "82c37dcf84e12c9f746012653d8a17de3dc3e5bd48a8e404764da8af8b727c2e",
+        "large.txt": "5249fb4ba4f9d270c3d430deb3333427a1bd30ef95b58c4e8ce432c6578a3dd8",
+        "created.txt": "1dc41eea83180a669369628d136063985da7dfdbf098537f1f271df91efe2952"
+      },
+      "metrics": {
+        "native_write_calls": 0,
+        "native_file_targets": 0,
+        "failed_native_edits": 0,
+        "mcp_calls_attempted": 0,
+        "mcp_client_rejections": 0,
+        "myedit_mutations": 0,
+        "failed_myedit_mutations": 0,
+        "failed_shell_commands": 0,
+        "heredoc_shell_calls": 1,
+        "api_retries": 0
+      },
+      "usage": {
+        "input_total": 19491,
+        "input_regular": 6,
+        "input_cached": 15233,
+        "input_cache_write": 4252,
+        "output_total": 1099,
+        "total": 20590,
+        "model": "claude-opus-5-5",
+        "reported_list_cost_usd": 0.059066600000000004
+      },
+      "myedit_results": []
+    },
+    {
+      "client": "codex",
+      "mode": "myedit-cli",
+      "attempt": 1,
+      "outcome": "evaluation_audit_path_denied_by_sandbox",
+      "exit": 0,
+      "seconds": 15.836,
+      "file_checks": {
+        "settings.txt": false,
+        "services.txt": false,
+        "large.txt": false,
+        "created.txt": false
+      },
+      "passed_files": 0,
+      "total_files": 4,
+      "extra_files": [],
+      "method_compliant": null,
+      "after_sha256": {
+        "settings.txt": "a18defd5e824691ef0bff46be3c32180b0065e8f9e4088b917d8ca4f5499c03f",
+        "services.txt": "e1646a6b2d1ae2dfac18d4a4bdda6c232784297512ba0106b0988efe07afcb13",
+        "large.txt": "a6c5bd17b86235563f65066a1918c048af602a3becf0273fc61a34c4a46676c0",
+        "created.txt": null
+      },
+      "metrics": {
+        "native_write_calls": 0,
+        "native_file_targets": 0,
+        "failed_native_edits": 0,
+        "mcp_calls_attempted": 0,
+        "mcp_client_rejections": 0,
+        "myedit_mutations": 0,
+        "failed_myedit_mutations": 0,
+        "failed_shell_commands": 1,
+        "heredoc_shell_calls": 0,
+        "api_retries": 0
+      },
+      "usage": {
+        "input_total": 57955,
+        "input_regular": 6115,
+        "input_cached": 51840,
+        "input_cache_write": 0,
+        "output_total": 236,
+        "total": 58191,
+        "model": "CLI default; not reported in JSON events",
+        "reported_list_cost_usd": null
+      },
+      "myedit_results": []
+    },
+    {
+      "client": "claude",
+      "mode": "myedit-cli",
+      "attempt": 1,
+      "outcome": "success",
+      "exit": 0,
+      "seconds": 17.695,
+      "file_checks": {
+        "settings.txt": true,
+        "services.txt": true,
+        "large.txt": true,
+        "created.txt": true
+      },
+      "passed_files": 4,
+      "total_files": 4,
+      "extra_files": [],
+      "method_compliant": true,
+      "after_sha256": {
+        "settings.txt": "a295aedea1c75a1a2cfc9ba0f19bd9479792d79754f7e021f28ca1e53a5db819",
+        "services.txt": "82c37dcf84e12c9f746012653d8a17de3dc3e5bd48a8e404764da8af8b727c2e",
+        "large.txt": "5249fb4ba4f9d270c3d430deb3333427a1bd30ef95b58c4e8ce432c6578a3dd8",
+        "created.txt": "1dc41eea83180a669369628d136063985da7dfdbf098537f1f271df91efe2952"
+      },
+      "metrics": {
+        "native_write_calls": 0,
+        "native_file_targets": 0,
+        "failed_native_edits": 0,
+        "mcp_calls_attempted": 0,
+        "mcp_client_rejections": 0,
+        "myedit_mutations": 4,
+        "failed_myedit_mutations": 0,
+        "failed_shell_commands": 0,
+        "heredoc_shell_calls": 0,
+        "api_retries": 0
+      },
+      "usage": {
+        "input_total": 39680,
+        "input_regular": 10,
+        "input_cached": 33335,
+        "input_cache_write": 6335,
+        "output_total": 1374,
+        "total": 41054,
+        "model": "claude-opus-5-5",
+        "reported_list_cost_usd": 0.084867
+      },
+      "myedit_results": [
+        {
+          "command": "write",
+          "path": "created.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        },
+        {
+          "command": "replace",
+          "path": "settings.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        },
+        {
+          "command": "replace",
+          "path": "services.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        },
+        {
+          "command": "replace",
+          "path": "large.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        }
+      ]
+    },
+    {
+      "client": "codex",
+      "mode": "myedit-cli",
+      "attempt": 2,
+      "outcome": "success",
+      "exit": 0,
+      "seconds": 112.958,
+      "file_checks": {
+        "settings.txt": true,
+        "services.txt": true,
+        "large.txt": true,
+        "created.txt": true
+      },
+      "passed_files": 4,
+      "total_files": 4,
+      "extra_files": [],
+      "method_compliant": true,
+      "after_sha256": {
+        "settings.txt": "a295aedea1c75a1a2cfc9ba0f19bd9479792d79754f7e021f28ca1e53a5db819",
+        "services.txt": "82c37dcf84e12c9f746012653d8a17de3dc3e5bd48a8e404764da8af8b727c2e",
+        "large.txt": "5249fb4ba4f9d270c3d430deb3333427a1bd30ef95b58c4e8ce432c6578a3dd8",
+        "created.txt": "1dc41eea83180a669369628d136063985da7dfdbf098537f1f271df91efe2952"
+      },
+      "metrics": {
+        "native_write_calls": 0,
+        "native_file_targets": 0,
+        "failed_native_edits": 0,
+        "mcp_calls_attempted": 0,
+        "mcp_client_rejections": 0,
+        "myedit_mutations": 4,
+        "failed_myedit_mutations": 0,
+        "failed_shell_commands": 0,
+        "heredoc_shell_calls": 0,
+        "api_retries": 0
+      },
+      "usage": {
+        "input_total": 103073,
+        "input_regular": 15649,
+        "input_cached": 87424,
+        "input_cache_write": 0,
+        "output_total": 1082,
+        "total": 104155,
+        "model": "CLI default; not reported in JSON events",
+        "reported_list_cost_usd": null
+      },
+      "myedit_results": [
+        {
+          "command": "write",
+          "path": "created.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        },
+        {
+          "command": "replace",
+          "path": "settings.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        },
+        {
+          "command": "replace",
+          "path": "services.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        },
+        {
+          "command": "replace",
+          "path": "large.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        }
+      ]
+    },
+    {
+      "client": "codex",
+      "mode": "myedit-mcp",
+      "attempt": 2,
+      "outcome": "client_approval_rejected_before_myedit_dispatch",
+      "exit": 0,
+      "seconds": 21.135,
+      "file_checks": {
+        "settings.txt": false,
+        "services.txt": false,
+        "large.txt": false,
+        "created.txt": false
+      },
+      "passed_files": 0,
+      "total_files": 4,
+      "extra_files": [],
+      "method_compliant": null,
+      "after_sha256": {
+        "settings.txt": "a18defd5e824691ef0bff46be3c32180b0065e8f9e4088b917d8ca4f5499c03f",
+        "services.txt": "e1646a6b2d1ae2dfac18d4a4bdda6c232784297512ba0106b0988efe07afcb13",
+        "large.txt": "a6c5bd17b86235563f65066a1918c048af602a3becf0273fc61a34c4a46676c0",
+        "created.txt": null
+      },
+      "metrics": {
+        "native_write_calls": 0,
+        "native_file_targets": 0,
+        "failed_native_edits": 0,
+        "mcp_calls_attempted": 4,
+        "mcp_client_rejections": 4,
+        "myedit_mutations": 0,
+        "failed_myedit_mutations": 0,
+        "failed_shell_commands": 0,
+        "heredoc_shell_calls": 0,
+        "api_retries": 0
+      },
+      "usage": {
+        "input_total": 75322,
+        "input_regular": 5946,
+        "input_cached": 69376,
+        "input_cache_write": 0,
+        "output_total": 454,
+        "total": 75776,
+        "model": "CLI default; not reported in JSON events",
+        "reported_list_cost_usd": null
+      },
+      "myedit_results": []
+    },
+    {
+      "client": "codex",
+      "mode": "myedit-mcp",
+      "attempt": 3,
+      "outcome": "success",
+      "exit": 0,
+      "seconds": 47.769,
+      "file_checks": {
+        "settings.txt": true,
+        "services.txt": true,
+        "large.txt": true,
+        "created.txt": true
+      },
+      "passed_files": 4,
+      "total_files": 4,
+      "extra_files": [],
+      "method_compliant": true,
+      "after_sha256": {
+        "settings.txt": "a295aedea1c75a1a2cfc9ba0f19bd9479792d79754f7e021f28ca1e53a5db819",
+        "services.txt": "82c37dcf84e12c9f746012653d8a17de3dc3e5bd48a8e404764da8af8b727c2e",
+        "large.txt": "5249fb4ba4f9d270c3d430deb3333427a1bd30ef95b58c4e8ce432c6578a3dd8",
+        "created.txt": "1dc41eea83180a669369628d136063985da7dfdbf098537f1f271df91efe2952"
+      },
+      "metrics": {
+        "native_write_calls": 0,
+        "native_file_targets": 0,
+        "failed_native_edits": 0,
+        "mcp_calls_attempted": 4,
+        "mcp_client_rejections": 0,
+        "myedit_mutations": 4,
+        "failed_myedit_mutations": 0,
+        "failed_shell_commands": 0,
+        "heredoc_shell_calls": 0,
+        "api_retries": 0
+      },
+      "usage": {
+        "input_total": 164631,
+        "input_regular": 15639,
+        "input_cached": 148992,
+        "input_cache_write": 0,
+        "output_total": 1477,
+        "total": 166108,
+        "model": "CLI default; not reported in JSON events",
+        "reported_list_cost_usd": null
+      },
+      "myedit_results": [
+        {
+          "command": "write",
+          "path": "created.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        },
+        {
+          "command": "replace",
+          "path": "settings.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        },
+        {
+          "command": "replace",
+          "path": "services.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        },
+        {
+          "command": "replace",
+          "path": "large.txt",
+          "written": "yes",
+          "check": "skipped",
+          "exit_code": 0,
+          "next_action": "done"
+        }
+      ]
+    }
+  ],
+  "preparation": [
+    {
+      "client": "claude",
+      "outcome": "stopped_after_repeated_connection_retries",
+      "api_retry_events": 9,
+      "native_edit_calls": 0,
+      "myedit_calls": 0,
+      "usage": null,
+      "note": "Inherited host-session proxy; stopped before editing. Not counted among completed comparison batches."
+    },
+    {
+      "client": "claude",
+      "outcome": "standalone_connection_probe_completed",
+      "returned_ready": true,
+      "reported_list_cost_usd": 0.0146818,
+      "note": "No file editing; a separate connection check, not a comparison batch."
+    }
+  ],
+  "interpretation": "Compatibility pilot; no demonstrated accuracy, latency, or cost superiority over native tools or heredoc.",
+  "limitations": [
+    "Four plain-text editing tasks per batch; not independent coding benchmarks.",
+    "Single final configured batch per client/mode; earlier failed attempts are retained.",
+    "Not randomized; account/prompt caches and inference latency affect totals.",
+    "Codex model was unpinned and not reported; do not compare tokenizers across clients.",
+    "Claude cost is a CLI-reported list-price equivalent, not a verified invoice.",
+    "MCP adapter is a fixed-fixture evaluation prototype, not a production server."
+  ]
+}

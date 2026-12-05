@@ -1,0 +1,3 @@
+r2b-bash:sh_dbracket.sh	C:\Program Files\Git\usr\bin\bash.exe	exit=2	out=0B	err=134B	ms=83	timedout=false	killerr=""	waiterr="exit status 2"	diff=nodiff	rm=""	err1="input.sh: line 2: conditional binary operator expected"	out1=""
+r2b-bash:sh_cmdsub.sh	C:\Program Files\Git\usr\bin\bash.exe	exit=2	out=0B	err=64B	ms=85	timedout=false	killerr=""	waiterr="exit status 2"	diff=nodiff	rm=""	err1="input.sh: line 4: unexpected EOF while looking for matching `)'"	out1=""
+r2b-bash:sh_brace.sh	C:\Program Files\Git\usr\bin\bash.exe	exit=2	out=0B	err=64B	ms=99	timedout=false	killerr=""	waiterr="exit status 2"	diff=nodiff	rm=""	err1="input.sh: line 2: unexpected EOF while looking for matching `}'"	out1=""

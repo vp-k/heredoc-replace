@@ -1,0 +1,442 @@
+#### parse
+  ""                     hex=[] bom=false lines=0:
+  "a\n"                  hex=[61 0A] bom=false lines=1: ["a"+"\n"]
+  "a\nb"                 hex=[61 0A 62] bom=false lines=2: ["a"+"\n"] ["b"+""]
+  "\n"                   hex=[0A] bom=false lines=1: [""+"\n"]
+  "a\r\n\r\n"            hex=[61 0D 0A 0D 0A] bom=false lines=2: ["a"+"\r\n"] [""+"\r\n"]
+  "a\rb\n"               hex=[61 0D 62 0A] bom=false lines=1: ["a\rb"+"\n"]
+  "\ufeffa"              hex=[EF BB BF 61] bom=true lines=1: ["a"+""]
+  "\ufeff"               hex=[EF BB BF] bom=true lines=0:
+#### errors on "x\ny\nx\ny\nx\nz\n"
+== amb [x]
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=anchor-ambiguous block=1 count=3 line=0 lines=[1 3 5]
+== [x]@3
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  after  "x\ny\nX\ny\nx\nz\n"
+  after hex  78 0A 79 0A 58 0A 79 0A 78 0A 7A 0A
+  removed=1 added=1 exact=true
+== [x]@2
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=line-mismatch block=1 count=3 line=2 lines=[1 3 5]
+== [x]@9
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=line-mismatch block=1 count=3 line=9 lines=[1 3 5]
+== [z]@5
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=line-mismatch block=1 count=1 line=5 lines=[6]
+== [q]@1
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=anchor-not-found block=1 count=0 line=0 lines=[]
+== [x,y,x]
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=anchor-ambiguous block=1 count=2 line=0 lines=[1 3]
+== 2nd block fails
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=anchor-not-found block=2 count=0 line=0 lines=[]
+== overlap then not-found: [x,y]@1 [y,x]@2 [q]
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=anchor-not-found block=3 count=0 line=0 lines=[]
+#### multi-block on "x\ny\nx\ny\nx\nz\n"
+== overlap [x,y]@1 + [y,x]@2
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=blocks-overlap block=2 count=0 line=0 lines=[]
+== adjacent [x,y]@1 + [x,y]@3
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  after  "A\nB\nx\nz\n"
+  after hex  41 0A 42 0A 78 0A 7A 0A
+  removed=4 added=2 exact=true
+== same occurrence [z] twice
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=blocks-overlap block=2 count=0 line=0 lines=[]
+== 3 blocks, 3 overlaps 1
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=blocks-overlap block=3 count=0 line=0 lines=[]
+== whole file + [z] + [y]@2
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=blocks-overlap block=2 count=0 line=0 lines=[]
+== order A: [z] then [x,y]@1
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  after  "A\nx\ny\nx\nZ\n"
+  after hex  41 0A 78 0A 79 0A 78 0A 5A 0A
+  removed=3 added=2 exact=true
+== order B: [x,y]@1 then [z]
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  after  "A\nx\ny\nx\nZ\n"
+  after hex  41 0A 78 0A 79 0A 78 0A 5A 0A
+  removed=3 added=2 exact=true
+== insert via context [z]->[z,w]
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  after  "x\ny\nx\ny\nx\nz\nw\n"
+  after hex  78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A 77 0A
+  removed=0 added=1 exact=true
+== delete [y]@2 -> []
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  after  "x\nx\ny\nx\nz\n"
+  after hex  78 0A 78 0A 79 0A 78 0A 7A 0A
+  removed=1 added=0 exact=true
+== no-op [z]->[z]
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  after  "x\ny\nx\ny\nx\nz\n"
+  after hex  78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  removed=0 added=0 exact=true
+== empty anchor
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=anchor-empty block=1 count=0 line=0 lines=[]
+== empty anchor on empty file
+  before ""
+  before hex 
+  ERR code=anchor-empty block=1 count=0 line=0 lines=[]
+== not-found then empty anchor
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=anchor-not-found block=1 count=0 line=0 lines=[]
+== ok then empty anchor
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=anchor-empty block=2 count=0 line=0 lines=[]
+== 02 E2 print(x)
+  before "x = 1\nprint(x)"
+  before hex 78 20 3D 20 31 0A 70 72 69 6E 74 28 78 29
+  after  "x = 1\nprint(x + 1)"
+  after hex  78 20 3D 20 31 0A 70 72 69 6E 74 28 78 20 2B 20 31 29
+  removed=1 added=1 exact=true
+== same-gap insert A: [x]@5->[x,P] + [z]->[Q,z]
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  after  "x\ny\nx\ny\nx\nP\nQ\nz\n"
+  after hex  78 0A 79 0A 78 0A 79 0A 78 0A 50 0A 51 0A 7A 0A
+  removed=0 added=2 exact=true
+== same-gap insert B: [z]->[Q,z] + [x]@5->[x,P]
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  after  "x\ny\nx\ny\nx\nP\nQ\nz\n"
+  after hex  78 0A 79 0A 78 0A 79 0A 78 0A 50 0A 51 0A 7A 0A
+  removed=0 added=2 exact=true
+== same context twice: [z]->[P,z] + [z]->[z,Q]
+  before "x\ny\nx\ny\nx\nz\n"
+  before hex 78 0A 79 0A 78 0A 79 0A 78 0A 7A 0A
+  ERR code=blocks-overlap block=2 count=0 line=0 lines=[]
+== empty-line anchor
+  before "a\n\nb\n\nc\n"
+  before hex 61 0A 0A 62 0A 0A 63 0A
+  ERR code=anchor-ambiguous block=1 count=2 line=0 lines=[2 4]
+== empty-line anchor @4
+  before "a\n\nb\n\nc\n"
+  before hex 61 0A 0A 62 0A 0A 63 0A
+  after  "a\n\nb\n-\nc\n"
+  after hex  61 0A 0A 62 0A 2D 0A 63 0A
+  removed=1 added=1 exact=true
+== indent mismatch
+  before "    return a - b\n"
+  before hex 20 20 20 20 72 65 74 75 72 6E 20 61 20 2D 20 62 0A
+  ERR code=anchor-not-found block=1 count=0 line=0 lines=[]
+== trailing space
+  before "a \n"
+  before hex 61 20 0A
+  ERR code=anchor-not-found block=1 count=0 line=0 lines=[]
+== anchor ends CR on CRLF
+  before "a\r\nb\r\n"
+  before hex 61 0D 0A 62 0D 0A
+  ERR code=anchor-not-found block=1 count=0 line=0 lines=[]
+== anchor ends CR on CR CR LF
+  before "a\r\r\nb\r\n"
+  before hex 61 0D 0D 0A 62 0D 0A
+  after  "x\r\nb\r\n"
+  after hex  78 0D 0A 62 0D 0A
+  removed=1 added=1 exact=true
+== empty file
+  before ""
+  before hex 
+  ERR code=anchor-not-found block=1 count=0 line=0 lines=[]
+== bom only
+  before "\ufeff"
+  before hex EF BB BF
+  ERR code=anchor-not-found block=1 count=0 line=0 lines=[]
+== bom line1
+  before "\ufeffa\nb\n"
+  before hex EF BB BF 61 0A 62 0A
+  after  "\ufeffA\nb\n"
+  after hex  EF BB BF 41 0A 62 0A
+  removed=1 added=1 exact=true
+== bom in anchor
+  before "\ufeffa\nb\n"
+  before hex EF BB BF 61 0A 62 0A
+  ERR code=anchor-not-found block=1 count=0 line=0 lines=[]
+== 7 occurrences @9
+  before "k\nk\nk\nk\nk\nk\nk\n"
+  before hex 6B 0A 6B 0A 6B 0A 6B 0A 6B 0A 6B 0A 6B 0A
+  ERR code=line-mismatch block=1 count=7 line=9 lines=[1 2 3 4 5]
+== lone CR file [a\rb]
+  before "a\rb\nc\n"
+  before hex 61 0D 62 0A 63 0A
+  after  "a\rb\nC\n"
+  after hex  61 0D 62 0A 43 0A
+  removed=1 added=1 exact=true
+#### unrepresentable (C1 C2)
+== C1 delete line before FEFF line
+  before "a\n\ufeffb\n"
+  before hex 61 0A EF BB BF 62 0A
+  ERR code=content-unrepresentable block=0 count=0 line=0 lines=[]
+== C1 BOM file, delete line before FEFF line
+  before "\ufeffa\n\ufeffb\n"
+  before hex EF BB BF 61 0A EF BB BF 62 0A
+  after  "\ufeff\ufeffb\n"
+  after hex  EF BB BF EF BB BF 62 0A
+  removed=1 added=0 exact=true
+== C1 FEFF line moved to front by replace
+  before "a\nb\n"
+  before hex 61 0A 62 0A
+  ERR code=content-unrepresentable block=0 count=0 line=0 lines=[]
+== C2 lone CR end + LF term
+  before "a\r"
+  before hex 61 0D
+  ERR code=content-unrepresentable block=0 count=0 line=0 lines=[]
+== C2 CR CR LF keeps
+  before "a\r\r\n"
+  before hex 61 0D 0D 0A
+  after  "a\r\r\nb\r\n"
+  after hex  61 0D 0D 0A 62 0D 0A
+  removed=0 added=1 exact=true
+== C2 new CR-ending line in LF file
+  before "a\nb\n"
+  before hex 61 0A 62 0A
+  ERR code=content-unrepresentable block=0 count=0 line=0 lines=[]
+== NUL in replacement
+  before "a\nb\n"
+  before hex 61 0A 62 0A
+  ERR code=content-unrepresentable block=0 count=0 line=0 lines=[]
+#### pairing (C3)
+== C3 mixed inner line kept
+  before "a\r\nb\nc\r\n"
+  before hex 61 0D 0A 62 0A 63 0D 0A
+  after  "A\r\nb\nC\r\n"
+  after hex  41 0D 0A 62 0A 43 0D 0A
+  removed=2 added=2 exact=true
+== C3 dup tie-break
+  before "p\r\nx\nx\r\nq\r\n"
+  before hex 70 0D 0A 78 0A 78 0D 0A 71 0D 0A
+  after  "P\r\nx\nQ\r\n"
+  after hex  50 0D 0A 78 0A 51 0D 0A
+  removed=3 added=2 exact=true
+== C3 moved line keeps term
+  before "a\nb\r\nc\n"
+  before hex 61 0A 62 0D 0A 63 0A
+  after  "b\na\nc\n"
+  after hex  62 0A 61 0A 63 0A
+  removed=1 added=1 exact=true
+#### E2
+== E2a
+  before "a = 1\nb = 2"
+  before hex 61 20 3D 20 31 0A 62 20 3D 20 32
+  after  "a = 1\nb = 3"
+  after hex  61 20 3D 20 31 0A 62 20 3D 20 33
+  removed=1 added=1 exact=true
+== E2b
+  before "a = 1\nb = 2"
+  before hex 61 20 3D 20 31 0A 62 20 3D 20 32
+  after  "a = 1\nb = 3\nc = 4"
+  after hex  61 20 3D 20 31 0A 62 20 3D 20 33 0A 63 20 3D 20 34
+  removed=1 added=2 exact=true
+== E2c
+  before "a = 1\nb = 2"
+  before hex 61 20 3D 20 31 0A 62 20 3D 20 32
+  after  "a = 1"
+  after hex  61 20 3D 20 31
+  removed=1 added=0 exact=true
+== E2d
+  before "a = 1\nb = 2"
+  before hex 61 20 3D 20 31 0A 62 20 3D 20 32
+  after  "a = 1"
+  after hex  61 20 3D 20 31
+  removed=1 added=0 exact=true
+== E2e
+  before "a = 1\nb = 2"
+  before hex 61 20 3D 20 31 0A 62 20 3D 20 32
+  after  ""
+  after hex  
+  removed=2 added=0 exact=true
+== E2f
+  before "a = 1\nb = 2\n"
+  before hex 61 20 3D 20 31 0A 62 20 3D 20 32 0A
+  after  "a = 1\nb = 3\n"
+  after hex  61 20 3D 20 31 0A 62 20 3D 20 33 0A
+  removed=1 added=1 exact=true
+== E2g
+  before "\ufeffa\n"
+  before hex EF BB BF 61 0A
+  after  "\ufeff"
+  after hex  EF BB BF
+  removed=1 added=0 exact=true
+== E2h
+  before "a = 1\nb = 2"
+  before hex 61 20 3D 20 31 0A 62 20 3D 20 32
+  after  "a = 1\nb = 2\nc = 3"
+  after hex  61 20 3D 20 31 0A 62 20 3D 20 32 0A 63 20 3D 20 33
+  removed=0 added=1 exact=true
+== E2i
+  before "a = 1\nb = 2"
+  before hex 61 20 3D 20 31 0A 62 20 3D 20 32
+  after  "a = 1\nb = 2\n"
+  after hex  61 20 3D 20 31 0A 62 20 3D 20 32 0A
+  removed=0 added=0 exact=true
+== E2j
+  before "a\r\nb"
+  before hex 61 0D 0A 62
+  after  "a\r\nb\r\nc"
+  after hex  61 0D 0A 62 0D 0A 63
+  removed=0 added=1 exact=true
+== E2k ends NL, [b]->[b,""]
+  before "a\nb\n"
+  before hex 61 0A 62 0A
+  after  "a\nb\n\n"
+  after hex  61 0A 62 0A 0A
+  removed=0 added=1 exact=true
+== E2l [a]->[""] on a
+  before "a"
+  before hex 61
+  after  ""
+  after hex  
+  removed=1 added=0 exact=true
+== E2m delete all of a\n
+  before "a\n"
+  before hex 61 0A
+  after  ""
+  after hex  
+  removed=1 added=0 exact=true
+== E2n [b]->[""] on a\nb
+  before "a\nb"
+  before hex 61 0A 62
+  after  "a\n"
+  after hex  61 0A
+  removed=1 added=0 exact=true
+#### E3
+== E3a
+  before "제목: 회의록\r\n참석: 김, 이\r\n\r\n결정: 보류\r\n다음: 월요일\r\n"
+  before hex EC A0 9C EB AA A9 3A 20 ED 9A 8C EC 9D 98 EB A1 9D 0D 0A EC B0 B8 EC 84 9D 3A 20 EA B9 80 2C 20 EC 9D B4 0D 0A 0D 0A EA B2 B0 EC A0 95 3A 20 EB B3 B4 EB A5 98 0D 0A EB 8B A4 EC 9D 8C 3A 20 EC 9B 94 EC 9A 94 EC 9D BC 0D 0A
+  after  "제목: 회의록\r\n참석: 김, 이, 최\r\n\r\n결정: 승인\r\n담당: 박\r\n다음: 월요일\r\n"
+  after hex  EC A0 9C EB AA A9 3A 20 ED 9A 8C EC 9D 98 EB A1 9D 0D 0A EC B0 B8 EC 84 9D 3A 20 EA B9 80 2C 20 EC 9D B4 2C 20 EC B5 9C 0D 0A 0D 0A EA B2 B0 EC A0 95 3A 20 EC 8A B9 EC 9D B8 0D 0A EB 8B B4 EB 8B B9 3A 20 EB B0 95 0D 0A EB 8B A4 EC 9D 8C 3A 20 EC 9B 94 EC 9A 94 EC 9D BC 0D 0A
+  removed=2 added=3 exact=true
+== E3b BOM
+  before "\ufeff제목: 회의록\r\n참석: 김, 이\r\n\r\n결정: 보류\r\n다음: 월요일\r\n"
+  before hex EF BB BF EC A0 9C EB AA A9 3A 20 ED 9A 8C EC 9D 98 EB A1 9D 0D 0A EC B0 B8 EC 84 9D 3A 20 EA B9 80 2C 20 EC 9D B4 0D 0A 0D 0A EA B2 B0 EC A0 95 3A 20 EB B3 B4 EB A5 98 0D 0A EB 8B A4 EC 9D 8C 3A 20 EC 9B 94 EC 9A 94 EC 9D BC 0D 0A
+  after  "\ufeff제목: 회의록\r\n참석: 김, 이, 최\r\n\r\n결정: 승인\r\n담당: 박\r\n다음: 월요일\r\n"
+  after hex  EF BB BF EC A0 9C EB AA A9 3A 20 ED 9A 8C EC 9D 98 EB A1 9D 0D 0A EC B0 B8 EC 84 9D 3A 20 EA B9 80 2C 20 EC 9D B4 2C 20 EC B5 9C 0D 0A 0D 0A EA B2 B0 EC A0 95 3A 20 EC 8A B9 EC 9D B8 0D 0A EB 8B B4 EB 8B B9 3A 20 EB B0 95 0D 0A EB 8B A4 EC 9D 8C 3A 20 EC 9B 94 EC 9A 94 EC 9D BC 0D 0A
+  removed=2 added=3 exact=true
+== E3c title
+  before "제목: 회의록\r\n참석: 김, 이\r\n\r\n결정: 보류\r\n다음: 월요일\r\n"
+  before hex EC A0 9C EB AA A9 3A 20 ED 9A 8C EC 9D 98 EB A1 9D 0D 0A EC B0 B8 EC 84 9D 3A 20 EA B9 80 2C 20 EC 9D B4 0D 0A 0D 0A EA B2 B0 EC A0 95 3A 20 EB B3 B4 EB A5 98 0D 0A EB 8B A4 EC 9D 8C 3A 20 EC 9B 94 EC 9A 94 EC 9D BC 0D 0A
+  after  "제목: 주간 회의록\r\n참석: 김, 이\r\n\r\n결정: 보류\r\n다음: 월요일\r\n"
+  after hex  EC A0 9C EB AA A9 3A 20 EC A3 BC EA B0 84 20 ED 9A 8C EC 9D 98 EB A1 9D 0D 0A EC B0 B8 EC 84 9D 3A 20 EA B9 80 2C 20 EC 9D B4 0D 0A 0D 0A EA B2 B0 EC A0 95 3A 20 EB B3 B4 EB A5 98 0D 0A EB 8B A4 EC 9D 8C 3A 20 EC 9B 94 EC 9A 94 EC 9D BC 0D 0A
+  removed=1 added=1 exact=true
+== E3d LF anchor of 2 lines
+  before "제목: 회의록\r\n참석: 김, 이\r\n\r\n결정: 보류\r\n다음: 월요일\r\n"
+  before hex EC A0 9C EB AA A9 3A 20 ED 9A 8C EC 9D 98 EB A1 9D 0D 0A EC B0 B8 EC 84 9D 3A 20 EA B9 80 2C 20 EC 9D B4 0D 0A 0D 0A EA B2 B0 EC A0 95 3A 20 EB B3 B4 EB A5 98 0D 0A EB 8B A4 EC 9D 8C 3A 20 EC 9B 94 EC 9A 94 EC 9D BC 0D 0A
+  after  "제목: 회의록\r\n참석: 김, 이\r\n\r\n결정: 승인\r\n다음: 월요일\r\n"
+  after hex  EC A0 9C EB AA A9 3A 20 ED 9A 8C EC 9D 98 EB A1 9D 0D 0A EC B0 B8 EC 84 9D 3A 20 EA B9 80 2C 20 EC 9D B4 0D 0A 0D 0A EA B2 B0 EC A0 95 3A 20 EC 8A B9 EC 9D B8 0D 0A EB 8B A4 EC 9D 8C 3A 20 EC 9B 94 EC 9A 94 EC 9D BC 0D 0A
+  removed=1 added=1 exact=true
+#### E7
+== E7a
+  before "a\r\nb\nc\r\nd\r\n"
+  before hex 61 0D 0A 62 0A 63 0D 0A 64 0D 0A
+  after  "a\r\nb\nx\r\nc\r\nd\r\n"
+  after hex  61 0D 0A 62 0A 78 0D 0A 63 0D 0A 64 0D 0A
+  removed=0 added=1 exact=true
+== E7b
+  before "a\r\nb\nc\r\nd\r\n"
+  before hex 61 0D 0A 62 0A 63 0D 0A 64 0D 0A
+  after  "a\r\nB\r\nc\r\nd\r\n"
+  after hex  61 0D 0A 42 0D 0A 63 0D 0A 64 0D 0A
+  removed=1 added=1 exact=true
+== E7c tie
+  before "a\r\nb\n"
+  before hex 61 0D 0A 62 0A
+  after  "a\r\nn\nb\n"
+  after hex  61 0D 0A 6E 0A 62 0A
+  removed=0 added=1 exact=true
+== E7d none
+  before "only"
+  before hex 6F 6E 6C 79
+  after  "x\ny"
+  after hex  78 0A 79
+  removed=1 added=2 exact=true
+== E7e LF-majority, change CRLF line
+  before "a\nb\r\nc\n"
+  before hex 61 0A 62 0D 0A 63 0A
+  after  "a\nB\nc\n"
+  after hex  61 0A 42 0A 63 0A
+  removed=1 added=1 exact=true
+#### write
+  overwrite orig hex EF BB BF 61 0D 0A 62 0D 0A
+  overwrite bom crlf, NL                 EF BB BF 78 0D 0A 79 0D 0A removed 2 added 2
+  overwrite orig hex EF BB BF 61 0D 0A 62 0D 0A
+  overwrite bom crlf, noNL               EF BB BF 78 0D 0A 79 removed 2 added 2
+  overwrite orig hex EF BB BF 61 0D 0A 62 0D 0A
+  overwrite bom, empty body NL           EF BB BF removed 2 added 0
+  overwrite orig hex EF BB BF 61 0D 0A 62 0D 0A
+  overwrite bom, empty body noNL         EF BB BF removed 2 added 0
+  overwrite orig hex 61 0A
+  overwrite plain, empty body NL          removed 1 added 0
+  new file NL                           78 0A 79 0A removed 0 added 2
+  new file noNL                         78 0A 79 removed 0 added 2
+  new file empty body NL                 removed 0 added 0
+  new file one empty line NL            0A removed 0 added 1
+  new file one empty line noNL           removed 0 added 0
+  new file FEFF first line              ERR code=content-unrepresentable
+  new file NUL                          ERR code=content-unrepresentable
+  new file CR end, NL                   ERR code=content-unrepresentable
+  new file 02 abc CR noeol              61 62 63 0D removed 0 added 1
+  new file 02 abc CR eol                ERR code=content-unrepresentable
+  new file 02 abc empty noeol           61 62 63 0A removed 0 added 1
+  new file 02 abc empty eol             61 62 63 0A 0A removed 0 added 2
+  new file 02 abc noeol                 61 62 63 removed 0 added 1
+  new file 02 abc eol                   61 62 63 0A removed 0 added 1
+  overwrite orig hex 61 0D 0A 62 0D 0A
+  overwrite 02 empty line noeol crlf      removed 2 added 0
+  overwrite orig hex 61 0D 0A 62 0A 63 0D 0A
+  overwrite mixed same text              61 0D 0A 62 0A 63 0D 0A removed 0 added 0
+  overwrite orig hex 61 0D 0A 62 0A 63 0D 0A
+  overwrite mixed change b               61 0D 0A 42 0D 0A 63 0D 0A removed 1 added 1
+  overwrite orig hex 61 0D 0A 62 0A 63 0D 0A
+  overwrite mixed insert after a         61 0D 0A 6E 0D 0A 62 0A 63 0D 0A removed 0 added 1
+  overwrite orig hex 61 0D 0A 62 0A 63 0D 0A
+  overwrite mixed same text noNL         61 0D 0A 62 0A 63 removed 0 added 0
+  overwrite orig hex 61 0D 0A 62
+  overwrite no NL orig, same text NL     61 0D 0A 62 0D 0A removed 0 added 0
+#### count
+  same                 "a\nb\n"         -> "a\nb\n"         removed=0 added=0 exact=true
+  final NL only        "a\nb"           -> "a\nb\n"         removed=0 added=0 exact=true
+  CRLF to LF           "a\r\nb\r\n"     -> "a\nb\n"         removed=0 added=0 exact=true
+  BOM added            "a\n"            -> "\ufeffa\n"      removed=0 added=0 exact=true
+  blank line added     "a\nb\n"         -> "a\n\nb\n"       removed=0 added=1 exact=true
+  x3 to x2             "x\nx\nx\n"      -> "x\nx\n"         removed=1 added=0 exact=true
+  dup b added twice    "a\nb\n"         -> "a\nb\nb\nb\n"   removed=0 added=2 exact=true
+  move                 "1\n2\n3\n4\n"   -> "3\n4\n1\n2\n"   removed=2 added=2 exact=true
+  new 3 lines          ""               -> "a\nb\nc\n"      removed=0 added=3 exact=true
+  delete 3 lines       "a\nb\nc\n"      -> ""               removed=3 added=0 exact=true
+  empty to empty       ""               -> ""               removed=0 added=0 exact=true
+  empty to NL          ""               -> "\n"             removed=0 added=1 exact=true
+  lone CR to LF        "a\rb\n"         -> "a\nb\n"         removed=1 added=2 exact=true
+  invalid utf8         "\xff\xfe\n"     -> "\xff\n"         removed=1 added=1 exact=true
+  swap a^1000 b^1000  removed=1000 added=1000 exact=true D=2000
+  swap a^1001 b^1001  removed=2002 added=2002 exact=false D=0

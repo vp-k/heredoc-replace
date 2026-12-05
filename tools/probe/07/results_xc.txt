@@ -1,0 +1,11 @@
+# 2026-12-02 Windows 11 Home 10.0.26200, go1.25.5, CPU Idle, affinity without core 0
+x/sys v0.48.0: requires go >= 1.26.0 -> rejected under go1.25.5 (GOTOOLCHAIN=local)
+x/sys v0.47.0: go 1.25.0 -> ok
+CGO_ENABLED=0 go build -p 1 -trimpath -ldflags "-s -w -X main.version=0.1.0-probe", 6 targets, total 65739 ms
+windows/amd64 1761792  windows/arm64 1702400  darwin/amd64 1639312  darwin/arm64 1623602  linux/amd64 1523896  linux/arm64 1573048
+go version -m out/xc-linux-arm64: mod xcprobe (devel); build settings list has no -ldflags line when -trimpath=true (cmd/go load/pkg.go, go.dev/issue/52372)
+cmd/go load/pkg.go: in a VCS checkout Main.Version = revision version (tag or pseudo), +dirty when uncommitted
+Windows closed stdout reader: write error "The pipe is being closed.", exit 21 kept
+Windows open reader: exit 21, one line on stdout
+GOROOT src/os/signal/doc.go: without Notify, EPIPE on fd 1/2 kills with SIGPIPE; with Notify the write returns EPIPE
+GOROOT runtime: signal.Ignore sets SIG_IGN (sigignore -> setsig _SIG_IGN); exec'd children keep ignored signals (clearSignalHandlers comment)

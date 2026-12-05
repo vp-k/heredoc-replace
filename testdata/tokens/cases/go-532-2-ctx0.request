@@ -1,0 +1,11 @@
+@@@ OLD 9f2c line=52
+		return false, "invalid-utf8"
+@@@ NEW 9f2c
+		return /*x*/ false, "invalid-utf8"
+@@@ DONE 9f2c
+@@@ OLD 9f2c line=271
+		if len(b.Anchor) == 0 {
+@@@ NEW 9f2c
+		if true && len(b.Anchor) == 0 {
+@@@ DONE 9f2c
+@@@ END 9f2c ✓

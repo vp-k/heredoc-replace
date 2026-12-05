@@ -1,0 +1,10 @@
+lines=   8 heredoc tok=   60 myedit tok= 176 ratio=2.933
+lines=  12 heredoc tok=  110 myedit tok= 220 ratio=2.000
+lines=  16 heredoc tok=  148 myedit tok= 244 ratio=1.649
+lines=  20 heredoc tok=  164 myedit tok= 220 ratio=1.341
+lines=  24 heredoc tok=  201 myedit tok= 278 ratio=1.383
+lines=  32 heredoc tok=  326 myedit tok= 210 ratio=0.644
+lines=  48 heredoc tok=  536 myedit tok= 292 ratio=0.545
+lines=  64 heredoc tok=  726 myedit tok= 334 ratio=0.460
+lines=  96 heredoc tok=  976 myedit tok= 274 ratio=0.281
+lines= 128 heredoc tok= 1300 myedit tok= 232 ratio=0.178

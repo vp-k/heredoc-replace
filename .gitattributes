@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+testdata/** binary
+tools/probe/02/out/** binary
+tools/probe/02/*.ps1 binary
+tools/probe/05/samples/** binary
+tools/probe/03/gitnul/** binary
+tools/probe/03/lcr/** binary
+tools/probe/03/lonecr.txt binary
+tools/probe/06/lonecr.txt binary
+tools/probe/06/out/** binary
+tools/probe/06/r1/cases/** binary
