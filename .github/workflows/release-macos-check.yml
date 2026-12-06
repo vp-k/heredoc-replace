@@ -1,0 +1,46 @@
+name: Verify v1.0.0 macOS release
+
+on:
+  push:
+    branches: [release-verification/v1.0.0-macos]
+
+permissions:
+  contents: read
+
+jobs:
+  macos-release:
+    name: macOS HFS+ and release archives
+    runs-on: macos-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 30e6ee030fe512b0365e46680c2ad5000033c1db
+          path: release-source
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.5'
+          cache: false
+      - name: Download the exact draft assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/release-assets"
+          mkdir "$assets"
+          gh api -H 'Accept: application/octet-stream' repos/vp-k/heredoc-replace/releases/assets/839321544 >"$assets/SHA256SUMS"
+          gh api -H 'Accept: application/octet-stream' repos/vp-k/heredoc-replace/releases/assets/839321572 >"$assets/heredoc-replace_1.0.0_darwin_arm64.tar.gz"
+          gh api -H 'Accept: application/octet-stream' repos/vp-k/heredoc-replace/releases/assets/839321549 >"$assets/heredoc-replace_1.0.0_darwin_amd64.tar.gz"
+          cd "$assets"
+          printf '%s  SHA256SUMS\n' 05dfe5d5945ac339189efcc940519207bf098d6361a0b6a7e4e91c1b6eac889d | shasum -a 256 -c -
+      - name: Run native macOS verification
+        shell: bash
+        working-directory: release-source
+        run: bash ../tools/ci/release-macos-check.sh "$RUNNER_TEMP/release-assets"
