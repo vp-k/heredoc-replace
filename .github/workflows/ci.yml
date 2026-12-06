@@ -84,6 +84,13 @@ jobs:
             if ($IsMacOS) { df -h $env:RUNNER_TEMP } else { df -T $env:RUNNER_TEMP }
             if ($env:MYEDIT_TEST_SHELLS) { zsh --version }
           }
+      - name: Prepare macOS test directory
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          tmp=$(mktemp -d /private/tmp/hdc-ci.XXXXXXXX)
+          chgrp "$(id -gn)" "$tmp"
+          printf 'TMPDIR=%s\n' "$tmp" >> "$GITHUB_ENV"
       - run: go build -p 1 ./...
       - run: go vet ./...
       - run: go test -p 1 -parallel 1 -count=1 -v ./...
@@ -102,7 +109,7 @@ jobs:
       - name: macOS filesystems
         if: matrix.name == 'macos-arm64'
         shell: bash
-        run: bash tools/ci/volumes-macos.sh
+        run: RUNNER_TEMP="$TMPDIR" bash tools/ci/volumes-macos.sh
 
   long:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -117,6 +124,13 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.25.5'
+      - name: Prepare macOS test directory
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          tmp=$(mktemp -d /private/tmp/hdc-ci.XXXXXXXX)
+          chgrp "$(id -gn)" "$tmp"
+          printf 'TMPDIR=%s\n' "$tmp" >> "$GITHUB_ENV"
       - run: go test -p 1 -parallel 1 -count=1 -tags myedit_long -timeout 6h -run '^TestLong' -v ./...
 
   cross-build:
