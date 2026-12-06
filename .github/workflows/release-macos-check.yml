@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: 30e6ee030fe512b0365e46680c2ad5000033c1db
+          ref: 5e4fbbb6a67bbf181fd54bf03d9083f7b47e78a1
           path: release-source
           persist-credentials: false
       - uses: actions/setup-go@v5
@@ -35,11 +35,11 @@ jobs:
           set -euo pipefail
           assets="$RUNNER_TEMP/release-assets"
           mkdir "$assets"
-          gh api -H 'Accept: application/octet-stream' repos/vp-k/heredoc-replace/releases/assets/839321544 >"$assets/SHA256SUMS"
-          gh api -H 'Accept: application/octet-stream' repos/vp-k/heredoc-replace/releases/assets/839321572 >"$assets/heredoc-replace_1.0.0_darwin_arm64.tar.gz"
-          gh api -H 'Accept: application/octet-stream' repos/vp-k/heredoc-replace/releases/assets/839321549 >"$assets/heredoc-replace_1.0.0_darwin_amd64.tar.gz"
+          gh api -H 'Accept: application/octet-stream' repos/vp-k/heredoc-replace/releases/assets/840140376 >"$assets/SHA256SUMS"
+          gh api -H 'Accept: application/octet-stream' repos/vp-k/heredoc-replace/releases/assets/840140380 >"$assets/heredoc-replace_1.0.0_darwin_arm64.tar.gz"
+          gh api -H 'Accept: application/octet-stream' repos/vp-k/heredoc-replace/releases/assets/840140383 >"$assets/heredoc-replace_1.0.0_darwin_amd64.tar.gz"
           cd "$assets"
-          printf '%s  SHA256SUMS\n' 05dfe5d5945ac339189efcc940519207bf098d6361a0b6a7e4e91c1b6eac889d | shasum -a 256 -c -
+          printf '%s  SHA256SUMS\n' c3b914b522b40dd1766e42eff86d4526d97d0226c3b657560f46a58777cc8f3c | shasum -a 256 -c -
       - name: Run native macOS verification
         shell: bash
         working-directory: release-source

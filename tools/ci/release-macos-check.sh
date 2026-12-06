@@ -8,7 +8,7 @@ fi
 
 assets=$(cd -- "$1" && pwd -P)
 source=$(git rev-parse --show-toplevel)
-expected_commit=30e6ee030fe512b0365e46680c2ad5000033c1db
+expected_commit=5e4fbbb6a67bbf181fd54bf03d9083f7b47e78a1
 if [ "$(git -C "$source" rev-parse HEAD)" != "$expected_commit" ]; then
     printf 'Check out the release commit before running this verification: %s\n' "$expected_commit" >&2
     exit 2
@@ -20,8 +20,9 @@ case "$(uname -m)" in
     *) printf 'Unsupported macOS architecture\n' >&2; exit 2 ;;
 esac
 
-work=$(mktemp -d /private/tmp/hdc-release.XXXXXXXX)
-volume="$work/volume"
+work=$(mktemp -d /private/tmp/hr.XXXXXX)
+chgrp "$(id -gn)" "$work"
+volume="$work/v"
 mounted=no
 cleanup() {
     if [ "$mounted" = yes ]; then
@@ -72,14 +73,14 @@ if [ "$machine" = arm64 ] && [ -f "$assets/heredoc-replace_1.0.0_darwin_amd64.ta
 fi
 
 mkdir "$volume"
-chgrp "$(id -gn)" "$work"
 hdiutil create -quiet -size 512m -fs HFS+ -volname heredoc-release-check "$work/hfs.dmg"
 hdiutil attach -quiet -nobrowse -owners on -mountpoint "$volume" "$work/hfs.dmg"
 mounted=yes
 diskutil info "$volume"
 diskutil info "$volume" | grep -E '^[[:space:]]*Type \(Bundle\):[[:space:]]*hfs[[:space:]]*$'
-mkdir -m 700 "$volume/gotmp"
-export TMPDIR="$volume/gotmp"
+mkdir -m 700 "$volume/t"
+chgrp "$(id -gn)" "$volume/t"
+export TMPDIR="$volume/t"
 export GOTOOLCHAIN=local CGO_ENABLED=0 GOMAXPROCS=1
 
 tests='^(TestReplaceUndoRetainsLastWrite|TestCreatedFileUndo|TestReplacementFaultOutcomes|TestRecoverInterruptedCreation|TestCheckAfterUnlock|TestConcurrentTargetUpdates|TestCreateCollisionPreservesOtherObject|TestUndoFailureClassification|TestPanicOutcome|TestRootSources|TestStdinFileIdentity|TestStateGitBoundary|TestBadRecordOrUndoMismatch|TestNoChangeResult|TestLockPrecedesMissingTarget|TestAdvisoryDiagnosticsPreserveFileAndUndo|TestSHA256ConditionRejectsStaleWholeWrites|TestSHA256ConditionUsesRawBytesAndPreservesUndo|TestInputTimeoutIsBeforeWritesAndPreservesUndo|TestInputTimeoutStillRequiresCompleteValidRequest|TestPatchAndReplaceAlias)$'
