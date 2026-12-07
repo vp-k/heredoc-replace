@@ -31,6 +31,12 @@ scoop bucket add heredoc-replace https://github.com/vp-k/heredoc-replace
 scoop install heredoc-replace/heredoc-replace
 ```
 
+**npm (Node.js 18 o posterior)**
+
+```sh
+npm install -g heredoc-replace
+```
+
 Para instalar de forma manual, descarga el archivo para tu sistema y procesador junto con `SHA256SUMS`. Comprueba el hash, descomprime el archivo, añade el ejecutable al PATH y ejecuta `heredoc-replace --version`. Para compilar el código fuente se requiere Go 1.25.5. [GitHub Releases](https://github.com/vp-k/heredoc-replace/releases) · [Compilar desde el código fuente](README.md#build-from-source)
 
 ## Primera edición

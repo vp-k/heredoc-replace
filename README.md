@@ -31,6 +31,12 @@ scoop bucket add heredoc-replace https://github.com/vp-k/heredoc-replace
 scoop install heredoc-replace/heredoc-replace
 ```
 
+**npm (Node.js 18 or later)**
+
+```sh
+npm install -g heredoc-replace
+```
+
 You can also download the archive for your OS and CPU along with `SHA256SUMS`. [GitHub Releases](https://github.com/vp-k/heredoc-replace/releases)
 
 | OS | Archive suffix | Executable |
