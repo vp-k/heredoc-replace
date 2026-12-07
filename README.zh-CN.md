@@ -18,7 +18,20 @@
 
 ## 安装
 
-提供发行包时，请下载与系统和 CPU 对应的归档文件及 `SHA256SUMS`。校验哈希后解压，将可执行文件加入 PATH，再运行 `heredoc-replace --version`。从源码构建需要 Go 1.25.5。 [GitHub Releases](https://github.com/vp-k/heredoc-replace/releases) · [从源码构建](README.md#build-from-source)
+**Homebrew（macOS 和 Linux）**
+
+```sh
+brew install vp-k/tap/heredoc-replace
+```
+
+**Scoop（Windows）**
+
+```powershell
+scoop bucket add heredoc-replace https://github.com/vp-k/heredoc-replace
+scoop install heredoc-replace/heredoc-replace
+```
+
+手动安装时，请下载与系统和 CPU 对应的归档文件及 `SHA256SUMS`。校验哈希后解压，将可执行文件加入 PATH，再运行 `heredoc-replace --version`。从源码构建需要 Go 1.25.5。 [GitHub Releases](https://github.com/vp-k/heredoc-replace/releases) · [从源码构建](README.md#build-from-source)
 
 ## 首次编辑
 

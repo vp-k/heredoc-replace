@@ -18,7 +18,20 @@
 
 ## 설치
 
-배포 파일이 있으면 운영체제와 CPU에 맞는 바이너리 묶음과 `SHA256SUMS`를 받습니다. 바이너리 묶음은 `heredoc-replace_<버전>_<os>_<arch>` 형태이고 파일명에는 태그의 `v`를 뺀 버전이 들어갑니다. [GitHub Releases](https://github.com/vp-k/heredoc-replace/releases)
+**Homebrew (macOS·Linux)**
+
+```sh
+brew install vp-k/tap/heredoc-replace
+```
+
+**Scoop (Windows)**
+
+```powershell
+scoop bucket add heredoc-replace https://github.com/vp-k/heredoc-replace
+scoop install heredoc-replace/heredoc-replace
+```
+
+직접 설치하려면 운영체제와 CPU에 맞는 바이너리 묶음과 `SHA256SUMS`를 받습니다. 바이너리 묶음은 `heredoc-replace_<버전>_<os>_<arch>` 형태이고 파일명에는 태그의 `v`를 뺀 버전이 들어갑니다. [GitHub Releases](https://github.com/vp-k/heredoc-replace/releases)
 
 | 운영체제 | 파일명 끝부분 | 실행 파일 |
 |---|---|---|

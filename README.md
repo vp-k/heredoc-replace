@@ -18,7 +18,20 @@ With `--agent`, the CLI returns the write outcome, syntax-check result, and next
 
 ## Install
 
-When archives are available, download the one for your OS and CPU along with `SHA256SUMS`. [GitHub Releases](https://github.com/vp-k/heredoc-replace/releases)
+**Homebrew (macOS and Linux)**
+
+```sh
+brew install vp-k/tap/heredoc-replace
+```
+
+**Scoop (Windows)**
+
+```powershell
+scoop bucket add heredoc-replace https://github.com/vp-k/heredoc-replace
+scoop install heredoc-replace/heredoc-replace
+```
+
+You can also download the archive for your OS and CPU along with `SHA256SUMS`. [GitHub Releases](https://github.com/vp-k/heredoc-replace/releases)
 
 | OS | Archive suffix | Executable |
 | --- | --- | --- |

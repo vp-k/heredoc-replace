@@ -18,7 +18,20 @@ Pour 24 modifications d’une ou deux lignes dans des fichiers de 300 lignes ou 
 
 ## Installation
 
-Lorsque les archives de distribution sont disponibles, téléchargez celle qui correspond à votre système et à votre processeur avec `SHA256SUMS`. Vérifiez l’empreinte, extrayez l’exécutable, ajoutez-le au PATH et lancez `heredoc-replace --version`. La compilation depuis les sources nécessite Go 1.25.5. [GitHub Releases](https://github.com/vp-k/heredoc-replace/releases) · [Compiler depuis les sources](README.md#build-from-source)
+**Homebrew (macOS et Linux)**
+
+```sh
+brew install vp-k/tap/heredoc-replace
+```
+
+**Scoop (Windows)**
+
+```powershell
+scoop bucket add heredoc-replace https://github.com/vp-k/heredoc-replace
+scoop install heredoc-replace/heredoc-replace
+```
+
+Pour une installation manuelle, téléchargez l’archive correspondant à votre système et à votre processeur ainsi que `SHA256SUMS`. Vérifiez l’empreinte, extrayez l’exécutable, ajoutez-le au PATH et lancez `heredoc-replace --version`. La compilation depuis les sources nécessite Go 1.25.5. [GitHub Releases](https://github.com/vp-k/heredoc-replace/releases) · [Compiler depuis les sources](README.md#build-from-source)
 
 ## Première modification
 
