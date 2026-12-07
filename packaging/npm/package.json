@@ -1,0 +1,25 @@
+{
+  "name": "heredoc-replace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Edit files from UTF-8 requests without shell heredocs",
+  "license": "MIT",
+  "homepage": "https://github.com/vp-k/heredoc-replace",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vp-k/heredoc-replace.git",
+    "directory": "packaging/npm"
+  },
+  "bin": {
+    "heredoc-replace": "bin/heredoc-replace.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "os": ["win32", "darwin", "linux"],
+  "cpu": ["x64", "arm64"],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
